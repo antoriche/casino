@@ -21,6 +21,10 @@ body,
   height: 100%;
 }
 
+html {
+  overflow: hidden;
+}
+
 body {
   overflow: hidden;
   overscroll-behavior: none;
@@ -34,8 +38,8 @@ body {
 }
 
 .app {
-  height: 100vh;
-  height: 100dvh;
+  position: fixed;
+  inset: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -402,6 +406,96 @@ body {
   opacity: 0.7;
   max-width: 640px;
   line-height: 1.5;
+}
+
+.footer-18 {
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px;
+}
+
+.modal {
+  position: relative;
+  background: linear-gradient(180deg, #5a0a0a, #2a0404);
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  padding: 22px;
+  max-width: 560px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+}
+
+.modal h2 {
+  color: var(--gold-light);
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.modal h3 {
+  color: var(--gold);
+  margin: 16px 0 8px;
+}
+
+.modal.rules section {
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.modal.rules h3 {
+  margin-top: 4px;
+}
+
+.modal.rules ul {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rules-footer {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.btn:focus-visible,
+.modal-close:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
 }
 
 .paytable-note {
