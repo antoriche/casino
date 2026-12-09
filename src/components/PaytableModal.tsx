@@ -21,9 +21,8 @@ export function PaytableModal({ coin, onClose }: PaytableModalProps) {
         </button>
         <h2>Paytable</h2>
         <p className="paytable-note">
-          Pays shown per way, in coins · your spin costs coin × 30 credits and covers all
-          243 ways · wins pay left to right on adjacent reels, any row · the value grows with
-          the number of matching symbols (3, 4 or 5) and is multiplied by the number of ways
+          Pays scale with your bet · wins pay left to right on adjacent reels, any row · the
+          more matching symbols (3, 4 or 5), the higher the value
         </p>
 
         <table className="paytable-table">

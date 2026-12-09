@@ -13,8 +13,8 @@ function fmt(n: number) {
 
 export function SymbolValues({ coin, onOpenPaytable }: SymbolValuesProps) {
   return (
-    <div className="values-bar" aria-label="Symbol payouts per way for 3, 4 and 5 of a kind at the current coin value">
-      <span className="values-label">per way ×3 · ×4 · ×5</span>
+    <div className="values-bar" aria-label="Symbol payouts for 3, 4 and 5 of a kind at the current bet">
+      <span className="values-label">×3 · ×4 · ×5</span>
       {ORDER.map((id) => {
         const info = SYMBOLS[id]
         const row = PAYTABLE[id]
@@ -23,7 +23,7 @@ export function SymbolValues({ coin, onOpenPaytable }: SymbolValuesProps) {
           <button
             key={id}
             className="value-chip"
-            title={`${info.name}: 3/4/5 pay ${values[0]} / ${values[1]} / ${values[2]} per way at ${coin} coin`}
+            title={`${info.name}: 3/4/5 pay ${values[0]} / ${values[1]} / ${values[2]} at coin ${coin}`}
             onClick={onOpenPaytable}
           >
             <span className="value-glyph" aria-hidden="true">

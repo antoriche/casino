@@ -49,8 +49,8 @@ export function Controls({
           <span className="stat-value">{balance.toLocaleString()}</span>
         </div>
         <div className="stat">
-          <span className="stat-label">Ways</span>
-          <span className="stat-value">243</span>
+          <span className="stat-label">Total bet</span>
+          <span className="stat-value">{totalBet.toLocaleString()}</span>
         </div>
         <div className="stat">
           <span className="stat-label">Win</span>

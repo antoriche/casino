@@ -22,25 +22,23 @@ export function RulesModal({ coin, onClose }: RulesModalProps) {
         <h2>📖 Game Rules</h2>
 
         <section>
-          <h3>How to play — 243 ways</h3>
+          <h3>How to play</h3>
           <ul>
             <li>
-              Choose your <strong>bet</strong> — it is your total bet per spin and covers all
-              243 ways (bet = coin value × 30).
+              Choose your <strong>bet</strong> — it is your total bet per spin.
             </li>
             <li>
               Press <strong>SPIN</strong> (or the space bar) to spin the reels.
             </li>
             <li>
-              Wins pay across <strong>243 ways</strong>: land 3, 4 or 5 matching symbols on
-              <strong> consecutive reels, starting from reel 1</strong>, reading{' '}
-              <strong>left to right</strong>. <strong>Vertical position doesn't matter</strong> —
-              symbols can sit on any row, even a different one per reel.
+              Land 3, 4 or 5 matching symbols on <strong>consecutive reels, starting from reel
+              1</strong>, reading <strong>left to right</strong>.{' '}
+              <strong>Vertical position doesn't matter</strong> — symbols can sit on any row,
+              even a different one per reel.
             </li>
             <li>
-              The payout is <strong>symbol value × coin × number of ways</strong>. The number of
-              ways grows when a winning symbol appears several times on the same reel — e.g. two
-              koi on reel 1 and one koi on each of reels 2 and 3 is a 3-of-a-kind with 2 ways.
+              The more matching symbols, the higher the value — and repeats of the winning
+              symbol on the same reel increase the payout.
             </li>
           </ul>
         </section>
@@ -49,7 +47,7 @@ export function RulesModal({ coin, onClose }: RulesModalProps) {
           <h3>🐉 Golden Dragon — WILD (reels 2, 3 and 4)</h3>
           <p>
             The dragon appears only on reels 2, 3 and 4 and substitutes for every symbol
-            <strong> except the 🏆 Jackpot</strong>, helping you complete or extend winning ways.
+            <strong> except the 🏆 Jackpot</strong>, helping you complete or extend winning combinations.
             A run of dragons alone pays the highest dragon values.
           </p>
         </section>
@@ -58,7 +56,7 @@ export function RulesModal({ coin, onClose }: RulesModalProps) {
           <h3>🏆 Jackpot symbol</h3>
           <ul>
             <li>
-              The Jackpot pays <strong>anywhere</strong> on the reels — rows and ways don't matter.
+              The Jackpot pays <strong>anywhere</strong> on the reels — position doesn't matter.
             </li>
             <li>
               Land <strong>3 or more</strong> and you pick your prize — a combination of free rolls
@@ -92,9 +90,9 @@ export function RulesModal({ coin, onClose }: RulesModalProps) {
         <section>
           <h3>💰 Symbol values</h3>
           <p className="paytable-note">
-            Values below are <strong>per way, in coins</strong> at your current coin value of{' '}
-            <strong>{coin}</strong> — they scale with your bet. Columns show the payout for 3, 4
-            and 5 matching symbols on consecutive reels; multiply by the number of ways.
+            Values below are shown for your current bet of <strong>{coin * 30}</strong> — they
+            scale with your bet. Columns show the payout for 3, 4 and 5 matching symbols on
+            consecutive reels.
           </p>
           <table className="paytable-table">
             <thead>

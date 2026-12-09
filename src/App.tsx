@@ -68,7 +68,7 @@ export default function App() {
 
       <main className="machine">
         <div className="machine-top">
-          <span className="marquee">✦ 243 WAYS ✦ WILD DRAGON ✦ JACKPOT PICK ✦ GAMBLE ✦</span>
+          <span className="marquee">✦ WILD DRAGON ✦ JACKPOT PICK ✦ GAMBLE ✦</span>
         </div>
 
         <Reels
@@ -84,8 +84,7 @@ export default function App() {
         <div className="result-bar" aria-live="polite">
           {wayWin && (
             <span className="result-text">
-              {wayWin.count}× {SYMBOLS[wayWin.symbol].name}
-              {wayWin.ways > 1 && ` · ${wayWin.ways} ways`} —{' '}
+              {wayWin.count}× {SYMBOLS[wayWin.symbol].name} —{' '}
               <strong>+{wayWin.win.toLocaleString()}</strong>
               {game.lastMultiplier > 1 && (
                 <span className="result-mult"> 🏆 ×{game.lastMultiplier}</span>
