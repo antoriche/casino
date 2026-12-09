@@ -1,12 +1,11 @@
 import {
+  COINS_PER_SPIN,
   JACKPOT_PAYTABLE,
   JACKPOT_OPTIONS,
-  LINES,
   PAYTABLE,
   REEL_STRIPS,
   REELS,
-  REELS_WITH_WILD,
-  type Line
+  REELS_WITH_WILD
 } from '../src/game/config'
 import {
   spinGrid,
@@ -27,7 +26,6 @@ function fixedRng(sequence: number[]) {
 }
 
 test('reel strips are valid and long enough', () => {
-  assert.equal(LINES.length, 15)
   assert.equal(REEL_STRIPS.length, REELS)
   for (const strip of REEL_STRIPS) {
     assert.ok(strip.length >= 8, 'strip must be long enough to hide the window')
@@ -55,32 +53,84 @@ test('grid has 5 reels of 3 rows with known symbols', () => {
   }
 })
 
-test('line win pays count × paytable × line bet', () => {
+test('ways win pays on adjacent reels regardless of row', () => {
   const grid: Grid = [
-    ['koi', 'coin', 'drum'],
-    ['koi', 'coin', 'drum'],
-    ['koi', 'coin', 'drum'],
-    ['coin', 'drum', 'koi'],
-    ['coin', 'drum', 'koi']
+    ['koi', 'coin', 'fan'],
+    ['fan', 'foodog', 'drum'],
+    ['fan', 'koi', 'coin'],
+    ['lantern', 'drum', 'koi'],
+    ['drum', 'coin', 'lantern']
   ]
   const result = evaluateGrid(grid, 2)
-  const koiLine = result.lineWins.find((w) => w.symbol === 'koi' && w.count === 3)
-  assert.ok(koiLine, 'koi 3-of-a-kind should win on line 0')
-  assert.equal(koiLine.win, PAYTABLE.koi[3] * 2)
+  const fanWin = result.wayWins.find((w) => w.symbol === 'fan')
+  assert.ok(fanWin, 'fans on reels 1-3 on different rows should win')
+  assert.equal(fanWin.count, 3)
+  assert.equal(fanWin.ways, 1)
+  assert.equal(fanWin.win, PAYTABLE.fan[3] * 2)
 })
 
-test('wild substitutes for line symbols', () => {
+test('ways multiply when a symbol repeats on the same reel', () => {
   const grid: Grid = [
-    ['wild', 'drum', 'koi'],
-    ['koi', 'drum', 'koi'],
-    ['koi', 'drum', 'fan'],
-    ['coin', 'drum', 'drum'],
-    ['coin', 'drum', 'lantern']
+    ['koi', 'koi', 'drum'],
+    ['koi', 'coin', 'fan'],
+    ['koi', 'foodog', 'lantern'],
+    ['coin', 'drum', 'fan'],
+    ['drum', 'foodog', 'coin']
   ]
   const result = evaluateGrid(grid, 1)
-  const win = result.lineWins.find((w) => w.symbol === 'koi')
-  assert.ok(win, 'wild should complete a koi line')
-  assert.equal(win.count, 3)
+  const koiWin = result.wayWins.find((w) => w.symbol === 'koi')
+  assert.ok(koiWin, 'koi on the first three reels should win')
+  assert.equal(koiWin.count, 3)
+  assert.equal(koiWin.ways, 2)
+  assert.equal(koiWin.win, PAYTABLE.koi[3] * 2)
+})
+
+test('streak stops at the first reel without the symbol or a wild', () => {
+  const grid: Grid = [
+    ['koi', 'coin', 'drum'],
+    ['koi', 'coin', 'drum'],
+    ['koi', 'coin', 'drum'],
+    ['fan', 'foodog', 'lantern'],
+    ['koi', 'coin', 'drum']
+  ]
+  const result = evaluateGrid(grid, 1)
+  const koiWin = result.wayWins.find((w) => w.symbol === 'koi')
+  assert.ok(koiWin, 'koi should still win on the first three reels')
+  assert.equal(koiWin.count, 3)
+  assert.ok(!result.wayWins.some((w) => w.symbol === 'koi' && w.count > 3))
+})
+
+test('wild substitutes for way symbols and counts towards ways', () => {
+  const grid: Grid = [
+    ['koi', 'koi', 'drum'],
+    ['wild', 'coin', 'fan'],
+    ['koi', 'foodog', 'lantern'],
+    ['coin', 'drum', 'lantern'],
+    ['drum', 'foodog', 'coin']
+  ]
+  const result = evaluateGrid(grid, 1)
+  const koiWin = result.wayWins.find((w) => w.symbol === 'koi')
+  assert.ok(koiWin, 'wild should complete a koi way')
+  assert.equal(koiWin.count, 3)
+  assert.equal(koiWin.ways, 2)
+})
+
+test('a run of dragons alone pays the wild table', () => {
+  const grid: Grid = [
+    ['wild', 'wild', 'wild'],
+    ['wild', 'wild', 'wild'],
+    ['wild', 'wild', 'wild'],
+    ['jackpot', 'jackpot', 'jackpot'],
+    ['jackpot', 'jackpot', 'jackpot']
+  ]
+  const result = evaluateGrid(grid, 1)
+  const wildWin = result.wayWins.find((w) => w.symbol === 'wild')
+  assert.ok(wildWin, 'three dragons should pay the wild values')
+  assert.equal(wildWin.count, 3)
+  assert.equal(wildWin.ways, 27)
+  assert.equal(wildWin.win, PAYTABLE.wild[3] * 27)
+  assert.ok(result.wayWins.every((w) => w.symbol === 'wild'),
+    'the pure dragon run must not double-pay other symbols')
 })
 
 test('jackpot pays anywhere and 3+ trigger the pick bonus', () => {
@@ -96,7 +146,7 @@ test('jackpot pays anywhere and 3+ trigger the pick bonus', () => {
   assert.equal(result.jackpotWin, JACKPOT_PAYTABLE[3] * 5)
 })
 
-test('jackpot symbols never form line wins and are not wild-substituted', () => {
+test('jackpot symbols never form way wins and are not wild-substituted', () => {
   const grid: Grid = [
     ['jackpot', 'drum', 'koi'],
     ['jackpot', 'drum', 'koi'],
@@ -105,11 +155,43 @@ test('jackpot symbols never form line wins and are not wild-substituted', () => 
     ['coin', 'drum', 'lantern']
   ]
   const result = evaluateGrid(grid, 1)
-  assert.ok(!result.lineWins.some((w) => w.symbol === 'jackpot'), 'jackpot is not a line symbol')
-  assert.ok(result.lineWins.length > 0 || result.jackpotWin > 0)
+  assert.ok(!result.wayWins.some((w) => w.symbol === 'jackpot'), 'jackpot is not a way symbol')
+  assert.equal(result.jackpotCount, 3)
+  assert.equal(result.jackpotWin, JACKPOT_PAYTABLE[3])
 })
 
-test('withMultiplier scales line and jackpot wins', () => {
+test('no wins when no symbol repeats on consecutive reels', () => {
+  const grid: Grid = [
+    ['koi', 'coin', 'drum'],
+    ['fan', 'foodog', 'lantern'],
+    ['koi', 'coin', 'drum'],
+    ['fan', 'foodog', 'lantern'],
+    ['koi', 'coin', 'drum']
+  ]
+  const result = evaluateGrid(grid, 1)
+  assert.equal(result.totalWin, 0)
+  assert.equal(result.jackpotCount, 0)
+  assert.equal(result.wayWins.length, 0)
+})
+
+test('independent symbols win simultaneously and add up', () => {
+  const grid: Grid = [
+    ['koi', 'drum', 'fan'],
+    ['koi', 'drum', 'coin'],
+    ['koi', 'drum', 'lantern'],
+    ['foodog', 'lantern', 'foodog'],
+    ['coin', 'fan', 'drum']
+  ]
+  const result = evaluateGrid(grid, 1)
+  const total = result.wayWins.reduce((sum, w) => sum + w.win, 0)
+  assert.equal(total, result.totalWin)
+  const koiWin = result.wayWins.find((w) => w.symbol === 'koi')
+  const drumWin = result.wayWins.find((w) => w.symbol === 'drum')
+  assert.ok(koiWin && drumWin, 'koi and drum should both win')
+  assert.equal(result.totalWin, PAYTABLE.koi[3] + PAYTABLE.drum[3])
+})
+
+test('withMultiplier scales way and jackpot wins', () => {
   const rng = fixedRng([0, 0.2, 0.4, 0.6, 0.8])
   const base = playSpin(rng, 10)
   const scaled = withMultiplier(base, 3)
@@ -126,20 +208,6 @@ test('drawn multipliers stay inside the chosen jackpot range', () => {
   }
 })
 
-test('no wins when no line or jackpot aligns', () => {
-  const grid: Grid = [
-    ['koi', 'coin', 'fan'],
-    ['fan', 'foodog', 'drum'],
-    ['drum', 'lantern', 'koi'],
-    ['lantern', 'coin', 'foodog'],
-    ['drum', 'koi', 'fan']
-  ]
-  const result = evaluateGrid(grid, 1)
-  assert.equal(result.totalWin, 0)
-  assert.equal(result.jackpotCount, 0)
-  assert.equal(result.lineWins.length, 0)
-})
-
 test('gamble card draws are well-formed', () => {
   const rng = makeRng()
   for (let i = 0; i < 100; i++) {
@@ -151,20 +219,13 @@ test('gamble card draws are well-formed', () => {
   }
 })
 
-test('every declared line covers all five reels within bounds', () => {
-  for (const line of LINES as Line[]) {
-    assert.equal(line.length, 5)
-    for (const row of line) assert.ok(row >= 0 && row <= 2)
-  }
-})
-
 test('simulated RTP with jackpot pick stays in a plausible slot range', () => {
   const rng = makeRng()
   const rounds = 200000
   let wagered = 0
   let won = 0
   for (let i = 0; i < rounds; i++) {
-    wagered += 15
+    wagered += COINS_PER_SPIN
     const spin = playSpin(rng, 1)
     won += spin.totalWin
     if (spin.jackpotCount >= 3) {

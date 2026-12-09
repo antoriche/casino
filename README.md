@@ -9,8 +9,10 @@ artwork here are original and it is **not affiliated with any commercial slot pr
 
 ## Game features
 
-- **5 reels × 3 rows, 15 fixed paylines**, wins pay left to right — the more symbols in a row
-  (3, 4 or 5), the higher the value
+- **5 reels × 3 rows, 243 ways to win** — matching symbols on consecutive reels from reel 1
+  pay left to right **regardless of their row**; the more symbols in a row (3, 4 or 5), the
+  higher the value, and repeats on the same reel multiply the win (payout = symbol value ×
+  coin × ways; a spin costs coin × 30)
 - **Golden Dragon WILD** appears only on reels 2, 3 and 4 and substitutes for every symbol
   except the Jackpot
 - **🏆 Jackpot symbol** pays anywhere; 3+ trigger a **jackpot pick bonus** — choose your prize:
@@ -22,9 +24,9 @@ artwork here are original and it is **not affiliated with any commercial slot pr
 - **Gamble feature** — stake a win on a card draw: guess the colour to double (×2) or the
   suit to quadruple (×4); wrong guess loses the stake
 - **Anticipation** — when two jackpots have landed, the last reel spins longer for suspense
-- Autoplay, adjustable line bet, paytable, **game rules popup with the full value table**,
-  **live symbol-value chips** (×3/×4/×5 at the current line bet), rolling-reel spin animation,
-  sound effects, and demo-credit top-up when you run dry
+- Autoplay, adjustable bet, paytable, **game rules popup with the full value table**,
+  **live symbol-value chips** (per-way ×3/×4/×5 at the current coin value), rolling-reel spin
+  animation, sound effects, and demo-credit top-up when you run dry
 - Mobile-first responsive layout: fills the viewport with no scrolling on phone-sized screens
   (safe-area aware, landscape and short-screen compaction)
 
@@ -32,8 +34,8 @@ artwork here are original and it is **not affiliated with any commercial slot pr
 
 | Metric | Value |
 | --- | --- |
-| RTP | ~94.5% |
-| Hit rate | ~43% |
+| RTP | ~94% |
+| Hit rate | ~60% of spins |
 | Jackpot pick trigger | ~0.7% of spins |
 
 ## Getting started
@@ -54,7 +56,7 @@ worker precaches all assets so it runs offline.
 ```
 src/
   game/
-    config.ts      symbols, paytable, paylines, reel strips, jackpot options, bet ladder
+    config.ts      symbols, paytable, reel strips, jackpot options, bet ladder
     engine.ts      pure slot engine: spins, evaluation, multipliers, gamble draw
   hooks/
     useSlotMachine.ts  game state machine (balance, spins, jackpot pick, free rolls, autoplay)
@@ -71,4 +73,8 @@ tests/
 The engine is fully deterministic given an RNG seed: change `PAYTABLE`, `REEL_STRIPS`,
 `JACKPOT_PAYTABLE`, or `JACKPOT_OPTIONS` in `src/game/config.ts`, then run `npm test` — the
 RTP simulation test asserts a plausible (80–105%) return-to-player so accidental
-misconfiguration fails CI.
+misconfiguration fails CI. For a quick standalone measurement run:
+
+```bash
+npx tsx scripts/simulate.ts 300000
+```

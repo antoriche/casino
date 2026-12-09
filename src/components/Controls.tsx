@@ -1,6 +1,6 @@
 interface ControlsProps {
   balance: number
-  lineBet: number
+  bet: number
   totalBet: number
   lastWin: number
   spinning: boolean
@@ -15,8 +15,6 @@ interface ControlsProps {
   onToggleMute: () => void
   onOpenPaytable: () => void
   onOpenRules: () => void
-  onToggleLines: () => void
-  showLines: boolean
   onGamble: () => void
   onTopUp: () => void
   topUpNeeded: boolean
@@ -24,7 +22,7 @@ interface ControlsProps {
 
 export function Controls({
   balance,
-  lineBet,
+  bet,
   totalBet,
   lastWin,
   spinning,
@@ -39,8 +37,6 @@ export function Controls({
   onToggleMute,
   onOpenPaytable,
   onOpenRules,
-  onToggleLines,
-  showLines,
   onGamble,
   onTopUp,
   topUpNeeded
@@ -53,8 +49,8 @@ export function Controls({
           <span className="stat-value">{balance.toLocaleString()}</span>
         </div>
         <div className="stat">
-          <span className="stat-label">Total bet</span>
-          <span className="stat-value">{totalBet.toLocaleString()}</span>
+          <span className="stat-label">Ways</span>
+          <span className="stat-value">243</span>
         </div>
         <div className="stat">
           <span className="stat-label">Win</span>
@@ -79,12 +75,12 @@ export function Controls({
 
       <div className="controls-right">
         <div className="bet-stepper">
-          <span className="stat-label">Line bet</span>
+          <span className="stat-label">Bet</span>
           <div className="stepper">
             <button className="btn btn-small" onClick={() => onChangeBet(-1)} disabled={spinning || inFreeSpins}>
               −
             </button>
-            <span className="bet-value">{lineBet}</span>
+            <span className="bet-value">{bet}</span>
             <button className="btn btn-small" onClick={() => onChangeBet(1)} disabled={spinning || inFreeSpins}>
               +
             </button>
@@ -99,13 +95,6 @@ export function Controls({
           </button>
           <button className="btn btn-small" onClick={onOpenRules}>
             📖 Rules
-          </button>
-          <button
-            className={`btn btn-small ${showLines ? 'btn-active' : ''}`}
-            onClick={onToggleLines}
-            title="Show all 15 paylines on the reels"
-          >
-            🕸 Lines
           </button>
           <button className="btn btn-small" onClick={onToggleMute}>
             {muted ? '🔇' : '🔊'}

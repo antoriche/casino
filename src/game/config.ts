@@ -35,16 +35,18 @@ export const SYMBOLS: Record<SymbolId, SymbolInfo> = {
 export type PayRow = Record<3 | 4 | 5, number>
 
 export const PAYTABLE: Record<Exclude<SymbolId, 'jackpot'>, PayRow> = {
-  wild: { 3: 80, 4: 400, 5: 1600 },
-  koi: { 3: 40, 4: 165, 5: 620 },
-  foodog: { 3: 25, 4: 100, 5: 400 },
-  coin: { 3: 17, 4: 62, 5: 250 },
-  lantern: { 3: 12, 4: 40, 5: 125 },
-  fan: { 3: 8, 4: 25, 5: 80 },
-  drum: { 3: 5, 4: 17, 5: 60 }
+  wild: { 3: 28, 4: 142, 5: 568 },
+  koi: { 3: 14, 4: 58, 5: 220 },
+  foodog: { 3: 9, 4: 35, 5: 142 },
+  coin: { 3: 6, 4: 22, 5: 89 },
+  lantern: { 3: 4, 4: 14, 5: 44 },
+  fan: { 3: 3, 4: 9, 5: 28 },
+  drum: { 3: 2, 4: 6, 5: 21 }
 }
 
-export const JACKPOT_PAYTABLE: PayRow = { 3: 2, 4: 8, 5: 40 }
+export const JACKPOT_PAYTABLE: PayRow = { 3: 1, 4: 4, 5: 20 }
+
+export const COINS_PER_SPIN = 30
 
 export interface JackpotOption {
   id: 'bronze' | 'silver' | 'gold'
@@ -86,27 +88,7 @@ export const JACKPOT_OPTIONS: JackpotOption[] = [
   }
 ]
 
-export type Line = [number, number, number, number, number]
-
-export const LINES: Line[] = [
-  [1, 1, 1, 1, 1],
-  [0, 0, 0, 0, 0],
-  [2, 2, 2, 2, 2],
-  [0, 1, 2, 1, 0],
-  [2, 1, 0, 1, 2],
-  [0, 0, 1, 2, 2],
-  [2, 2, 1, 0, 0],
-  [1, 0, 0, 0, 1],
-  [1, 2, 2, 2, 1],
-  [0, 1, 1, 1, 0],
-  [2, 1, 1, 1, 2],
-  [1, 0, 1, 0, 1],
-  [1, 2, 1, 2, 1],
-  [0, 1, 0, 1, 0],
-  [2, 1, 2, 1, 2]
-]
-
-export const LINE_BETS = [1, 2, 5, 10, 20, 50] as const
+export const BETS = [30, 60, 150, 300, 600, 1500] as const
 
 export const REELS_WITH_WILD = [1, 2, 3]
 

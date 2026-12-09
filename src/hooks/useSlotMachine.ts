@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
-  LINE_BETS,
-  LINES,
+  BETS,
+  COINS_PER_SPIN,
   REELS,
   REEL_LAND_MS,
   REEL_STAGGER_MS,
@@ -21,9 +21,8 @@ import {
 } from '../game/engine'
 import { sfx } from '../sound'
 
-const LINE_COUNT = LINES.length
 const BALANCE_KEY = 'dgd-balance'
-const MIN_BET = LINE_BETS[0] * LINE_COUNT
+const MIN_BET = BETS[0]
 
 export type Phase = 'idle' | 'spinning' | 'gambling'
 
@@ -84,13 +83,16 @@ export function useSlotMachine() {
   const [gamble, setGamble] = useState<GambleState | null>(null)
   const [anticipation, setAnticipation] = useState(false)
 
-  const lineBet = LINE_BETS[betIndex]
-  const totalBet = lineBet * LINE_COUNT
+  const bet = BETS[betIndex]
+  const coin = bet / COINS_PER_SPIN
+  const totalBet = bet
 
   const balanceRef = useRef(balance)
   balanceRef.current = balance
-  const lineBetRef = useRef(lineBet)
-  lineBetRef.current = lineBet
+  const betRef = useRef(bet)
+  betRef.current = bet
+  const coinRef = useRef(coin)
+  coinRef.current = coin
   const spinningRef = useRef(spinning)
   spinningRef.current = spinning
   const freeSpinsRef = useRef(freeSpins)
@@ -168,7 +170,7 @@ export function useSlotMachine() {
           return next
         })
         setLastWin(credited)
-        if (credited >= 50 * lineBetRef.current * LINE_COUNT) sfx.bigWin()
+        if (credited >= 50 * betRef.current) sfx.bigWin()
         else sfx.win()
       }
 
@@ -204,14 +206,14 @@ export function useSlotMachine() {
     }
     const fs = freeSpinsRef.current
     if (!fs) {
-      if (balanceRef.current < lineBetRef.current * LINE_COUNT) {
+      if (balanceRef.current < betRef.current) {
         setMessage('Not enough credits. Lower your bet or top up.')
         setAutoplay(false)
         sfx.lose()
         return
       }
       setBalance((b) => {
-        const next = b - lineBetRef.current * LINE_COUNT
+        const next = b - betRef.current
         persistBalance(next)
         return next
       })
@@ -223,7 +225,7 @@ export function useSlotMachine() {
     sfx.click()
     const nextSpinId = spinIdRef.current + 1
     spinIdRef.current = nextSpinId
-    const fresh = playSpin(makeRng(), lineBetRef.current)
+    const fresh = playSpin(makeRng(), coinRef.current)
     pendingRef.current = { result: fresh, wasFree: !!fs }
     const anticipate = fresh.jackpotPositions.filter((p) => p.reel < REELS - 1).length >= 2
     setAnticipation(anticipate)
@@ -245,7 +247,7 @@ export function useSlotMachine() {
   const changeBet = useCallback((delta: number) => {
     if (spinningRef.current || freeSpinsRef.current) return
     setBetIndex((i) => {
-      const next = Math.min(LINE_BETS.length - 1, Math.max(0, i + delta))
+      const next = Math.min(BETS.length - 1, Math.max(0, i + delta))
       if (next !== i) sfx.click()
       return next
     })
@@ -317,9 +319,9 @@ export function useSlotMachine() {
   }, [])
 
   useEffect(() => {
-    if (!result || result.lineWins.length === 0) return
+    if (!result || result.wayWins.length === 0) return
     const id = window.setInterval(() => {
-      setWinIndex((i) => (i + 1) % result.lineWins.length)
+      setWinIndex((i) => (i + 1) % result.wayWins.length)
     }, 900)
     return () => window.clearInterval(id)
   }, [result])
@@ -353,7 +355,8 @@ export function useSlotMachine() {
   return {
     balance,
     betIndex,
-    lineBet,
+    bet,
+    coin,
     totalBet,
     grid,
     spinId,

@@ -1,17 +1,16 @@
 import {
   JACKPOT_OPTIONS,
   JACKPOT_PAYTABLE,
-  LINES,
   PAYTABLE,
   SYMBOLS
 } from '../game/config'
 
 interface PaytableModalProps {
-  lineBet: number
+  coin: number
   onClose: () => void
 }
 
-export function PaytableModal({ lineBet, onClose }: PaytableModalProps) {
+export function PaytableModal({ coin, onClose }: PaytableModalProps) {
   const order = ['wild', 'koi', 'foodog', 'coin', 'lantern', 'fan', 'drum'] as const
 
   return (
@@ -22,8 +21,9 @@ export function PaytableModal({ lineBet, onClose }: PaytableModalProps) {
         </button>
         <h2>Paytable</h2>
         <p className="paytable-note">
-          Pays shown for a line bet of {lineBet} · 15 fixed lines · wins pay left to right ·
-          the value grows with the number of matching symbols (3, 4 or 5)
+          Pays shown per way, in coins · your spin costs coin × 30 credits and covers all
+          243 ways · wins pay left to right on adjacent reels, any row · the value grows with
+          the number of matching symbols (3, 4 or 5) and is multiplied by the number of ways
         </p>
 
         <table className="paytable-table">
@@ -45,9 +45,9 @@ export function PaytableModal({ lineBet, onClose }: PaytableModalProps) {
                     <span className="paytable-glyph">{info.glyph}</span> {info.name}
                     {id === 'wild' && <span className="tag">WILD</span>}
                   </td>
-                  <td>{row[3] * lineBet}</td>
-                  <td>{row[4] * lineBet}</td>
-                  <td>{row[5] * lineBet}</td>
+                  <td>{row[3] * coin}</td>
+                  <td>{row[4] * coin}</td>
+                  <td>{row[5] * coin}</td>
                 </tr>
               )
             })}
@@ -56,9 +56,9 @@ export function PaytableModal({ lineBet, onClose }: PaytableModalProps) {
                 <span className="paytable-glyph">{SYMBOLS.jackpot.glyph}</span> {SYMBOLS.jackpot.name}
                 <span className="tag tag-jackpot">ANYWHERE</span>
               </td>
-              <td>{JACKPOT_PAYTABLE[3] * lineBet}</td>
-              <td>{JACKPOT_PAYTABLE[4] * lineBet}</td>
-              <td>{JACKPOT_PAYTABLE[5] * lineBet}</td>
+              <td>{JACKPOT_PAYTABLE[3] * coin}</td>
+              <td>{JACKPOT_PAYTABLE[4] * coin}</td>
+              <td>{JACKPOT_PAYTABLE[5] * coin}</td>
             </tr>
           </tbody>
         </table>
@@ -69,8 +69,9 @@ export function PaytableModal({ lineBet, onClose }: PaytableModalProps) {
             every symbol except the 🏆 Jackpot.
           </p>
           <p>
-            🏆 <strong>Jackpot pays anywhere.</strong> 3 or more award a pick bonus — choose one of
-            the jackpots below. During the free rolls a multiplier is drawn for every win.
+            🏆 <strong>Jackpot pays anywhere</strong> — rows don't matter. 3 or more award a pick
+            bonus — choose one of the jackpots below. During the free rolls a multiplier is drawn
+            for every win.
           </p>
           <ul className="jackpot-list">
             {JACKPOT_OPTIONS.map((option) => (
@@ -79,22 +80,6 @@ export function PaytableModal({ lineBet, onClose }: PaytableModalProps) {
               </li>
             ))}
           </ul>
-        </div>
-
-        <h3>Paylines</h3>
-        <div className="lines-grid">
-          {LINES.map((line, i) => (
-            <div key={i} className="line-card">
-              <span className="line-number">{i + 1}</span>
-              <div className="line-mini">
-                {[0, 1, 2].map((row) =>
-                  line.map((cell, reel) => (
-                    <span key={`${row}-${reel}`} className={`line-cell ${cell === row ? 'line-cell-on' : ''}`} />
-                  ))
-                )}
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </div>

@@ -6,11 +6,11 @@ import {
 } from '../game/config'
 
 interface RulesModalProps {
-  lineBet: number
+  coin: number
   onClose: () => void
 }
 
-export function RulesModal({ lineBet, onClose }: RulesModalProps) {
+export function RulesModal({ coin, onClose }: RulesModalProps) {
   const order = ['wild', 'koi', 'foodog', 'coin', 'lantern', 'fan', 'drum'] as const
 
   return (
@@ -22,25 +22,25 @@ export function RulesModal({ lineBet, onClose }: RulesModalProps) {
         <h2>📖 Game Rules</h2>
 
         <section>
-          <h3>How to play</h3>
+          <h3>How to play — 243 ways</h3>
           <ul>
             <li>
-              Choose your <strong>line bet</strong> — your total bet is line bet × 15 lines.
+              Choose your <strong>bet</strong> — it is your total bet per spin and covers all
+              243 ways (bet = coin value × 30).
             </li>
             <li>
               Press <strong>SPIN</strong> (or the space bar) to spin the reels.
             </li>
             <li>
-              Wins pay when 3, 4 or 5 matching symbols line up on any of the 15 fixed paylines,
-              reading <strong>left to right</strong> from the first reel — the more symbols in a
-              row, the higher the value.
+              Wins pay across <strong>243 ways</strong>: land 3, 4 or 5 matching symbols on
+              <strong> consecutive reels, starting from reel 1</strong>, reading{' '}
+              <strong>left to right</strong>. <strong>Vertical position doesn't matter</strong> —
+              symbols can sit on any row, even a different one per reel.
             </li>
             <li>
-              Only the highest win per line is paid; wins on different lines are added together.
-            </li>
-            <li>
-              Use the <strong>🕸 Lines</strong> toggle to draw all 15 paylines on the reels and see
-              exactly where symbols must land.
+              The payout is <strong>symbol value × coin × number of ways</strong>. The number of
+              ways grows when a winning symbol appears several times on the same reel — e.g. two
+              koi on reel 1 and one koi on each of reels 2 and 3 is a 3-of-a-kind with 2 ways.
             </li>
           </ul>
         </section>
@@ -49,7 +49,8 @@ export function RulesModal({ lineBet, onClose }: RulesModalProps) {
           <h3>🐉 Golden Dragon — WILD (reels 2, 3 and 4)</h3>
           <p>
             The dragon appears only on reels 2, 3 and 4 and substitutes for every symbol
-            <strong> except the 🏆 Jackpot</strong>, helping you complete or extend winning lines.
+            <strong> except the 🏆 Jackpot</strong>, helping you complete or extend winning ways.
+            A run of dragons alone pays the highest dragon values.
           </p>
         </section>
 
@@ -57,7 +58,7 @@ export function RulesModal({ lineBet, onClose }: RulesModalProps) {
           <h3>🏆 Jackpot symbol</h3>
           <ul>
             <li>
-              The Jackpot pays <strong>anywhere</strong> on the reels — paylines don't matter.
+              The Jackpot pays <strong>anywhere</strong> on the reels — rows and ways don't matter.
             </li>
             <li>
               Land <strong>3 or more</strong> and you pick your prize — a combination of free rolls
@@ -74,12 +75,12 @@ export function RulesModal({ lineBet, onClose }: RulesModalProps) {
           <p>
             During your free rolls, <strong>a multiplier is drawn for every win</strong> from the
             range of your chosen jackpot. Landing 3+ 🏆 during free rolls <strong>retriggers</strong>
-            {' '}— you pick a new jackpot when the current ones end.
+            {' '}- you pick a new jackpot when the current ones end.
           </p>
         </section>
 
         <section>
-          <h3>🎲 Gamble feature</h3>
+          <h3>🎴 Gamble feature</h3>
           <p>
             After any win in the base game you may stake it: guess the <strong>colour</strong> of a
             hidden card to <strong>double</strong> it (×2), or its <strong>suit</strong> to{' '}
@@ -91,8 +92,9 @@ export function RulesModal({ lineBet, onClose }: RulesModalProps) {
         <section>
           <h3>💰 Symbol values</h3>
           <p className="paytable-note">
-            Values below are for a line bet of <strong>{lineBet}</strong> — they scale with your
-            line bet. Columns show the payout for 3, 4 and 5 symbols in a row.
+            Values below are <strong>per way, in coins</strong> at your current coin value of{' '}
+            <strong>{coin}</strong> — they scale with your bet. Columns show the payout for 3, 4
+            and 5 matching symbols on consecutive reels; multiply by the number of ways.
           </p>
           <table className="paytable-table">
             <thead>
@@ -113,9 +115,9 @@ export function RulesModal({ lineBet, onClose }: RulesModalProps) {
                       <span className="paytable-glyph">{info.glyph}</span> {info.name}
                       {id === 'wild' && <span className="tag">WILD</span>}
                     </td>
-                    <td>{row[3] * lineBet}</td>
-                    <td>{row[4] * lineBet}</td>
-                    <td>{row[5] * lineBet}</td>
+                    <td>{row[3] * coin}</td>
+                    <td>{row[4] * coin}</td>
+                    <td>{row[5] * coin}</td>
                   </tr>
                 )
               })}
@@ -124,9 +126,9 @@ export function RulesModal({ lineBet, onClose }: RulesModalProps) {
                   <span className="paytable-glyph">{SYMBOLS.jackpot.glyph}</span> {SYMBOLS.jackpot.name}
                   <span className="tag tag-jackpot">ANYWHERE</span>
                 </td>
-                <td>{JACKPOT_PAYTABLE[3] * lineBet}</td>
-                <td>{JACKPOT_PAYTABLE[4] * lineBet}</td>
-                <td>{JACKPOT_PAYTABLE[5] * lineBet}</td>
+                <td>{JACKPOT_PAYTABLE[3] * coin}</td>
+                <td>{JACKPOT_PAYTABLE[4] * coin}</td>
+                <td>{JACKPOT_PAYTABLE[5] * coin}</td>
               </tr>
             </tbody>
           </table>

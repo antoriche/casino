@@ -1,27 +1,25 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSlotMachine } from './hooks/useSlotMachine'
 import { Reels } from './components/Reels'
-import { PaylineOverlay } from './components/PaylineOverlay'
 import { Controls } from './components/Controls'
 import { PaytableModal } from './components/PaytableModal'
 import { SymbolValues } from './components/SymbolValues'
 import { RulesModal } from './components/RulesModal'
 import { JackpotPickModal } from './components/JackpotPickModal'
 import { GambleModal } from './components/GambleModal'
-import { LINES, SYMBOLS } from './game/config'
+import { SYMBOLS } from './game/config'
 import { sfx } from './sound'
 
 export default function App() {
   const game = useSlotMachine()
   const [showPaytable, setShowPaytable] = useState(false)
   const [showRules, setShowRules] = useState(false)
-  const [showLines, setShowLines] = useState(false)
   const [muted, setMuted] = useState(() => sfx.isMuted())
 
   const highlight = useMemo(() => {
     const set = new Set<string>()
-    if (!game.result || game.result.lineWins.length === 0) return set
-    const win = game.result.lineWins[game.winIndex % game.result.lineWins.length]
+    if (!game.result || game.result.wayWins.length === 0) return set
+    const win = game.result.wayWins[game.winIndex % game.result.wayWins.length]
     for (const p of win.positions) set.add(`${p.reel}-${p.row}`)
     if (game.result.jackpotWin > 0) {
       for (const p of game.result.jackpotPositions) set.add(`${p.reel}-${p.row}`)
@@ -46,15 +44,9 @@ export default function App() {
     setMuted(next)
   }
 
-  const winLine = game.result && game.result.lineWins.length > 0
-    ? game.result.lineWins[game.winIndex % game.result.lineWins.length]
+  const wayWin = game.result && game.result.wayWins.length > 0
+    ? game.result.wayWins[game.winIndex % game.result.wayWins.length]
     : null
-
-  const overlayLines = winLine
-    ? [winLine.line]
-    : showLines
-      ? LINES.map((_, i) => i)
-      : []
 
   return (
     <div className={`app ${game.freeSpins ? 'app-free' : ''}`}>
@@ -76,7 +68,7 @@ export default function App() {
 
       <main className="machine">
         <div className="machine-top">
-          <span className="marquee">✦ 15 LINES ✦ WILD DRAGON ✦ JACKPOT PICK ✦ GAMBLE ✦</span>
+          <span className="marquee">✦ 243 WAYS ✦ WILD DRAGON ✦ JACKPOT PICK ✦ GAMBLE ✦</span>
         </div>
 
         <Reels
@@ -85,16 +77,16 @@ export default function App() {
           highlight={highlight}
           freeSpins={!!game.freeSpins}
           anticipation={game.anticipation}
-          overlay={<PaylineOverlay lines={overlayLines} emphasized={!!winLine} />}
         />
 
-        <SymbolValues lineBet={game.lineBet} onOpenPaytable={() => setShowPaytable(true)} />
+        <SymbolValues coin={game.coin} onOpenPaytable={() => setShowPaytable(true)} />
 
         <div className="result-bar" aria-live="polite">
-          {winLine && (
+          {wayWin && (
             <span className="result-text">
-              {winLine.count}× {SYMBOLS[winLine.symbol].name} on line {winLine.line + 1} —{' '}
-              <strong>+{winLine.win.toLocaleString()}</strong>
+              {wayWin.count}× {SYMBOLS[wayWin.symbol].name}
+              {wayWin.ways > 1 && ` · ${wayWin.ways} ways`} —{' '}
+              <strong>+{wayWin.win.toLocaleString()}</strong>
               {game.lastMultiplier > 1 && (
                 <span className="result-mult"> 🏆 ×{game.lastMultiplier}</span>
               )}
@@ -110,7 +102,7 @@ export default function App() {
 
         <Controls
           balance={game.balance}
-          lineBet={game.lineBet}
+          bet={game.bet}
           totalBet={game.totalBet}
           lastWin={game.lastWin}
           spinning={game.spinning}
@@ -125,8 +117,6 @@ export default function App() {
           onToggleMute={toggleMute}
           onOpenPaytable={() => setShowPaytable(true)}
           onOpenRules={() => setShowRules(true)}
-          onToggleLines={() => setShowLines((s) => !s)}
-          showLines={showLines}
           onGamble={game.openGamble}
           onTopUp={game.topUp}
           topUpNeeded={game.topUpNeeded}
@@ -142,10 +132,10 @@ export default function App() {
       </footer>
 
       {showPaytable && (
-        <PaytableModal lineBet={game.lineBet} onClose={() => setShowPaytable(false)} />
+        <PaytableModal coin={game.coin} onClose={() => setShowPaytable(false)} />
       )}
 
-      {showRules && <RulesModal lineBet={game.lineBet} onClose={() => setShowRules(false)} />}
+      {showRules && <RulesModal coin={game.coin} onClose={() => setShowRules(false)} />}
 
       {game.gamble && (
         <GambleModal gamble={game.gamble} onPick={game.pickGamble} onCollect={game.collectGamble} />

@@ -4,7 +4,6 @@ import {
   SYMBOLS,
   PAYTABLE,
   JACKPOT_PAYTABLE,
-  LINES,
   REEL_STRIPS,
   GAMBLE_SUITS,
   type SymbolId,
@@ -24,17 +23,17 @@ export interface CellPosition {
 
 export type Grid = SymbolId[][]
 
-export interface LineWin {
-  line: number
+export interface WayWin {
   symbol: SymbolId
   count: number
+  ways: number
   win: number
   positions: CellPosition[]
 }
 
 export interface SpinResult {
   grid: Grid
-  lineWins: LineWin[]
+  wayWins: WayWin[]
   jackpotCount: number
   jackpotWin: number
   jackpotPositions: CellPosition[]
@@ -58,55 +57,94 @@ export function spinGrid(rng: Rng): Grid {
   return grid
 }
 
-interface BestLinePay {
-  symbol: SymbolId
-  count: number
-  pay: number
-}
+const REGULAR_SYMBOLS = ['koi', 'foodog', 'coin', 'lantern', 'fan', 'drum'] as const
 
-function bestLinePay(symbolId: Exclude<SymbolId, 'jackpot'>, window: SymbolId[]): BestLinePay | null {
-  let count = 0
-  for (const cell of window) {
-    if (cell === symbolId || (cell === 'wild' && symbolId !== 'wild')) {
-      count++
-    } else {
-      break
-    }
+type ReelCounts = Record<SymbolId, number>
+
+function countReel(column: SymbolId[]): ReelCounts {
+  const counts = {
+    wild: 0,
+    jackpot: 0,
+    koi: 0,
+    foodog: 0,
+    coin: 0,
+    lantern: 0,
+    fan: 0,
+    drum: 0
   }
-  if (count < 3) return null
-  const pay = PAYTABLE[symbolId]?.[count as 3 | 4 | 5]
-  if (!pay) return null
-  return { symbol: symbolId, count, pay }
+  for (const s of column) counts[s]++
+  return counts
 }
 
-export function evaluateGrid(grid: Grid, lineBet: number, multiplier = 1): Omit<SpinResult, 'grid'> {
-  const lineWins: LineWin[] = []
+function wildPureColumn(counts: ReelCounts): boolean {
+  if (counts.wild === 0 || counts.jackpot > 0) return false
+  return REGULAR_SYMBOLS.every((s) => counts[s] === 0)
+}
 
-  LINES.forEach((line, lineIndex) => {
-    const window = line.map((row, reel) => grid[reel][row])
-    const candidates = new Set(
-      window.filter((s): s is Exclude<SymbolId, 'jackpot'> => s !== 'jackpot')
-    )
-    let best: BestLinePay | null = null
-    for (const symbolId of candidates) {
-      const result = bestLinePay(symbolId, window)
-      if (result && (!best || result.pay > best.pay)) {
-        best = result
+export function evaluateGrid(
+  grid: Grid,
+  coin: number,
+  multiplier = 1
+): Omit<SpinResult, 'grid'> {
+  const counts = grid.map(countReel)
+  const wayWins: WayWin[] = []
+
+  const collectPositions = (reelCount: number, symbol: SymbolId, includeWilds: boolean) => {
+    const positions: CellPosition[] = []
+    for (let reel = 0; reel < reelCount; reel++) {
+      for (let row = 0; row < grid[reel].length; row++) {
+        const s = grid[reel][row]
+        if (s === symbol || (includeWilds && s === 'wild')) {
+          positions.push({ reel, row })
+        }
       }
     }
-    if (best) {
-      const positions: CellPosition[] = line
-        .slice(0, best.count)
-        .map((row, reel) => ({ reel, row }))
-      lineWins.push({
-        line: lineIndex,
-        symbol: best.symbol,
-        count: best.count,
-        win: best.pay * lineBet * multiplier,
-        positions
+    return positions
+  }
+
+  let wildStreak = 0
+  while (wildStreak < REELS && wildPureColumn(counts[wildStreak])) wildStreak++
+  if (wildStreak >= 3) {
+    let ways = 1
+    for (let reel = 0; reel < wildStreak; reel++) ways *= counts[reel].wild
+    const pay = PAYTABLE.wild[wildStreak as 3 | 4 | 5]
+    if (pay) {
+      wayWins.push({
+        symbol: 'wild',
+        count: wildStreak,
+        ways,
+        win: pay * ways * coin * multiplier,
+        positions: collectPositions(wildStreak, 'wild', false)
       })
     }
-  })
+  }
+
+  for (const symbolId of REGULAR_SYMBOLS) {
+    let streak = 0
+    while (streak < REELS && counts[streak][symbolId] + counts[streak].wild > 0) streak++
+    if (streak < 3) continue
+
+    let appearances = 0
+    let totalWays = 1
+    let pureWildWays = 1
+    for (let reel = 0; reel < streak; reel++) {
+      appearances += counts[reel][symbolId]
+      totalWays *= counts[reel][symbolId] + counts[reel].wild
+      pureWildWays *= counts[reel].wild
+    }
+    const ways = totalWays - pureWildWays
+    if (appearances === 0 || ways <= 0) continue
+
+    const pay = PAYTABLE[symbolId][streak as 3 | 4 | 5]
+    if (!pay) continue
+    wayWins.push({
+      symbol: symbolId,
+      count: streak,
+      ways,
+      win: pay * ways * coin * multiplier,
+      positions: collectPositions(streak, symbolId, true)
+    })
+  }
 
   const jackpotPositions: CellPosition[] = []
   for (let reel = 0; reel < REELS; reel++) {
@@ -115,23 +153,23 @@ export function evaluateGrid(grid: Grid, lineBet: number, multiplier = 1): Omit<
     }
   }
   const jackpotCount = jackpotPositions.length
-  const jackpotWin = (JACKPOT_PAYTABLE[jackpotCount as 3 | 4 | 5] || 0) * lineBet * multiplier
+  const jackpotWin = (JACKPOT_PAYTABLE[jackpotCount as 3 | 4 | 5] || 0) * coin * multiplier
 
-  const totalWin = lineWins.reduce((sum, w) => sum + w.win, 0) + jackpotWin
+  const totalWin = wayWins.reduce((sum, w) => sum + w.win, 0) + jackpotWin
 
-  return { lineWins, jackpotCount, jackpotWin, jackpotPositions, totalWin }
+  return { wayWins, jackpotCount, jackpotWin, jackpotPositions, totalWin }
 }
 
-export function playSpin(rng: Rng, lineBet: number, multiplier = 1): SpinResult {
+export function playSpin(rng: Rng, coin: number, multiplier = 1): SpinResult {
   const grid = spinGrid(rng)
-  return { grid, ...evaluateGrid(grid, lineBet, multiplier) }
+  return { grid, ...evaluateGrid(grid, coin, multiplier) }
 }
 
 export function withMultiplier(result: Omit<SpinResult, 'grid'>, multiplier: number) {
   if (multiplier === 1) return result
   return {
     ...result,
-    lineWins: result.lineWins.map((w) => ({ ...w, win: w.win * multiplier })),
+    wayWins: result.wayWins.map((w) => ({ ...w, win: w.win * multiplier })),
     jackpotWin: result.jackpotWin * multiplier,
     totalWin: result.totalWin * multiplier
   }
