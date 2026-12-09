@@ -103,6 +103,7 @@ export default function App() {
           balance={game.balance}
           bet={game.bet}
           totalBet={game.totalBet}
+          lastWin={game.lastWin}
           spinning={game.spinning}
           canSpin={game.canSpin}
           canGamble={game.canGamble}
