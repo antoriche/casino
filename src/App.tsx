@@ -3,7 +3,6 @@ import { useSlotMachine } from './hooks/useSlotMachine'
 import { Reels } from './components/Reels'
 import { Controls } from './components/Controls'
 import { PaytableModal } from './components/PaytableModal'
-import { SymbolValues } from './components/SymbolValues'
 import { RulesModal } from './components/RulesModal'
 import { JackpotPickModal } from './components/JackpotPickModal'
 import { GambleModal } from './components/GambleModal'
@@ -79,7 +78,6 @@ export default function App() {
           anticipation={game.anticipation}
         />
 
-        <SymbolValues coin={game.coin} onOpenPaytable={() => setShowPaytable(true)} />
 
         <div className="result-bar" aria-live="polite">
           {wayWin && (
