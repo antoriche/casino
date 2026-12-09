@@ -9,26 +9,32 @@ artwork here are original and it is **not affiliated with any commercial slot pr
 
 ## Game features
 
-- **5 reels × 3 rows, 15 fixed paylines**, wins pay left to right
-- **Golden Dragon WILD** substitutes for all symbols except the scatter
-- **Gold Ingot SCATTER** pays anywhere; 3/4/5 award **8/12/20 free spins**
-  - all free-spin wins pay **×2**, free spins can **retrigger**
+- **5 reels × 3 rows, 15 fixed paylines**, wins pay left to right — the more symbols in a row
+  (3, 4 or 5), the higher the value
+- **Golden Dragon WILD** appears only on reels 2, 3 and 4 and substitutes for every symbol
+  except the Jackpot
+- **🏆 Jackpot symbol** pays anywhere; 3+ trigger a **jackpot pick bonus** — choose your prize:
+  - 🥉 **Bronze** — 12 free rolls, every win ×1–×3
+  - 🥈 **Silver** — 8 free rolls, every win ×2–×4
+  - 🥇 **Gold** — 4 free rolls, every win ×3–×6
+
+  During the free rolls a multiplier is drawn for every win; 3+ jackpots retrigger.
 - **Gamble feature** — stake a win on a card draw: guess the colour to double (×2) or the
   suit to quadruple (×4); wrong guess loses the stake
-- **Anticipation** — when two scatters have landed, the last reel spins longer for suspense
-- Autoplay, adjustable line bet, paytable with all 15 payline diagrams, **game rules popup**,
-  **live symbol-value chips** (tap any chip for the full paytable), rolling-reel spin animation,
+- **Anticipation** — when two jackpots have landed, the last reel spins longer for suspense
+- Autoplay, adjustable line bet, paytable, **game rules popup with the full value table**,
+  **live symbol-value chips** (×3/×4/×5 at the current line bet), rolling-reel spin animation,
   sound effects, and demo-credit top-up when you run dry
 - Mobile-first responsive layout: fills the viewport with no scrolling on phone-sized screens
   (safe-area aware, landscape and short-screen compaction)
 
-### Math (simulated, 300k spins)
+### Math (simulated, 400k spins)
 
 | Metric | Value |
 | --- | --- |
-| RTP | ~94.8% |
-| Hit rate | ~45% |
-| Free-spins trigger | ~0.7% of spins |
+| RTP | ~94.5% |
+| Hit rate | ~43% |
+| Jackpot pick trigger | ~0.7% of spins |
 
 ## Getting started
 
@@ -48,11 +54,11 @@ worker precaches all assets so it runs offline.
 ```
 src/
   game/
-    config.ts      symbols, paytable, paylines, reel strips, bet ladder
-    engine.ts      pure slot engine: spins, evaluation, free spins, gamble draw
+    config.ts      symbols, paytable, paylines, reel strips, jackpot options, bet ladder
+    engine.ts      pure slot engine: spins, evaluation, multipliers, gamble draw
   hooks/
-    useSlotMachine.ts  game state machine (balance, spins, free spins, gamble, autoplay)
-  components/      Reels, Controls, PaytableModal, GambleModal
+    useSlotMachine.ts  game state machine (balance, spins, jackpot pick, free rolls, autoplay)
+  components/      Reels, Controls, PaytableModal, RulesModal, JackpotPickModal, SymbolValues
   App.tsx          layout, overlays, keyboard support (space = spin)
 scripts/
   generate-icons.mjs   regenerates public/icons/*.png (dependency-free PNG encoder)
@@ -62,6 +68,7 @@ tests/
 
 ### Tuning the math
 
-The engine is fully deterministic given an RNG seed: change `PAYTABLE`, `REEL_STRIPS`, or
-`FREE_SPINS_AWARD` in `src/game/config.ts`, then run `npm test` — the RTP simulation test
-asserts a plausible (80–105%) return-to-player so accidental misconfiguration fails CI.
+The engine is fully deterministic given an RNG seed: change `PAYTABLE`, `REEL_STRIPS`,
+`JACKPOT_PAYTABLE`, or `JACKPOT_OPTIONS` in `src/game/config.ts`, then run `npm test` — the
+RTP simulation test asserts a plausible (80–105%) return-to-player so accidental
+misconfiguration fails CI.

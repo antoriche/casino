@@ -1,4 +1,4 @@
-import { PAYTABLE, SCATTER_PAYTABLE, SYMBOLS } from '../game/config'
+import { JACKPOT_PAYTABLE, PAYTABLE, SYMBOLS } from '../game/config'
 
 const ORDER = ['wild', 'koi', 'foodog', 'coin', 'lantern', 'fan', 'drum'] as const
 
@@ -7,36 +7,46 @@ interface SymbolValuesProps {
   onOpenPaytable: () => void
 }
 
+function fmt(n: number) {
+  return n >= 1000 ? `${(n / 1000).toFixed(n % 1000 === 0 ? 0 : 1)}k` : String(n)
+}
+
 export function SymbolValues({ lineBet, onOpenPaytable }: SymbolValuesProps) {
   return (
-    <div className="values-bar" aria-label="Symbol payouts for three of a kind at the current line bet">
-      <span className="values-label">×3 pays</span>
+    <div className="values-bar" aria-label="Symbol payouts for 3, 4 and 5 of a kind at the current line bet">
+      <span className="values-label">pays ×3 · ×4 · ×5</span>
       {ORDER.map((id) => {
         const info = SYMBOLS[id]
-        const value = PAYTABLE[id][3] * lineBet
+        const row = PAYTABLE[id]
+        const values = [row[3], row[4], row[5]].map((p) => p * lineBet)
         return (
           <button
             key={id}
             className="value-chip"
-            title={`${info.name}: 3/4/5 pay ${PAYTABLE[id][3] * lineBet} / ${PAYTABLE[id][4] * lineBet} / ${PAYTABLE[id][5] * lineBet} at line bet ${lineBet}`}
+            title={`${info.name}: 3/4/5 pay ${values[0]} / ${values[1]} / ${values[2]} at line bet ${lineBet}`}
             onClick={onOpenPaytable}
           >
             <span className="value-glyph" aria-hidden="true">
               {info.glyph}
             </span>
-            <span className="value-amount">{value.toLocaleString()}</span>
+            <span className="value-amount">{values.map(fmt).join('·')}</span>
           </button>
         )
       })}
       <button
-        className="value-chip value-scatter"
-        title={`Gold Ingot: 3 anywhere pays ${SCATTER_PAYTABLE[3] * lineBet} and awards 8 free spins`}
+        className="value-chip value-jackpot"
+        title={`Jackpot: 3/4/5 anywhere pay ${JACKPOT_PAYTABLE[3] * lineBet} / ${JACKPOT_PAYTABLE[4] * lineBet} / ${JACKPOT_PAYTABLE[5] * lineBet} and trigger the jackpot pick`}
         onClick={onOpenPaytable}
       >
         <span className="value-glyph" aria-hidden="true">
-          {SYMBOLS.scatter.glyph}
+          {SYMBOLS.jackpot.glyph}
         </span>
-        <span className="value-amount">{(SCATTER_PAYTABLE[3] * lineBet).toLocaleString()}</span>
+        <span className="value-amount">
+          {[JACKPOT_PAYTABLE[3], JACKPOT_PAYTABLE[4], JACKPOT_PAYTABLE[5]]
+            .map((p) => p * lineBet)
+            .map(fmt)
+            .join('·')}
+        </span>
       </button>
     </div>
   )

@@ -1,9 +1,20 @@
-import { LINES, PAYTABLE, REEL_STRIPS, REELS, type Line } from '../src/game/config'
+import {
+  JACKPOT_PAYTABLE,
+  JACKPOT_OPTIONS,
+  LINES,
+  PAYTABLE,
+  REEL_STRIPS,
+  REELS,
+  REELS_WITH_WILD,
+  type Line
+} from '../src/game/config'
 import {
   spinGrid,
   evaluateGrid,
   playSpin,
   drawGambleCard,
+  drawMultiplier,
+  withMultiplier,
   makeRng,
   type Grid
 } from '../src/game/engine'
@@ -22,6 +33,16 @@ test('reel strips are valid and long enough', () => {
     assert.ok(strip.length >= 8, 'strip must be long enough to hide the window')
     for (const s of strip) assert.ok(s, 'strip symbols must be known ids')
   }
+})
+
+test('wild only appears on reels 2, 3 and 4', () => {
+  REEL_STRIPS.forEach((strip, reel) => {
+    if (REELS_WITH_WILD.includes(reel)) {
+      assert.ok(strip.includes('wild'), `reel ${reel + 1} must carry the wild`)
+    } else {
+      assert.ok(!strip.includes('wild'), `reel ${reel + 1} must not carry the wild`)
+    }
+  })
 })
 
 test('grid has 5 reels of 3 rows with known symbols', () => {
@@ -62,28 +83,50 @@ test('wild substitutes for line symbols', () => {
   assert.equal(win.count, 3)
 })
 
-test('scatter pays anywhere and awards free spins', () => {
+test('jackpot pays anywhere and 3+ trigger the pick bonus', () => {
   const grid: Grid = [
-    ['scatter', 'koi', 'drum'],
-    ['fan', 'scatter', 'coin'],
-    ['lantern', 'drum', 'scatter'],
+    ['jackpot', 'koi', 'drum'],
+    ['fan', 'jackpot', 'coin'],
+    ['lantern', 'drum', 'jackpot'],
     ['koi', 'fan', 'drum'],
     ['coin', 'drum', 'koi']
   ]
   const result = evaluateGrid(grid, 5)
-  assert.equal(result.scatterCount, 3)
-  assert.equal(result.scatterWin, 2 * 5)
-  assert.equal(result.freeSpinsAwarded, 8)
+  assert.equal(result.jackpotCount, 3)
+  assert.equal(result.jackpotWin, JACKPOT_PAYTABLE[3] * 5)
 })
 
-test('free spin multiplier doubles wins', () => {
+test('jackpot symbols never form line wins and are not wild-substituted', () => {
+  const grid: Grid = [
+    ['jackpot', 'drum', 'koi'],
+    ['jackpot', 'drum', 'koi'],
+    ['jackpot', 'drum', 'fan'],
+    ['coin', 'drum', 'drum'],
+    ['coin', 'drum', 'lantern']
+  ]
+  const result = evaluateGrid(grid, 1)
+  assert.ok(!result.lineWins.some((w) => w.symbol === 'jackpot'), 'jackpot is not a line symbol')
+  assert.ok(result.lineWins.length > 0 || result.jackpotWin > 0)
+})
+
+test('withMultiplier scales line and jackpot wins', () => {
   const rng = fixedRng([0, 0.2, 0.4, 0.6, 0.8])
-  const base = playSpin(rng, 10, 1)
-  const doubled = evaluateGrid(base.grid, 10, 2)
-  assert.equal(doubled.totalWin, base.totalWin * 2)
+  const base = playSpin(rng, 10)
+  const scaled = withMultiplier(base, 3)
+  assert.equal(scaled.totalWin, base.totalWin * 3)
 })
 
-test('no wins when no line or scatter aligns', () => {
+test('drawn multipliers stay inside the chosen jackpot range', () => {
+  const rng = makeRng()
+  for (const option of JACKPOT_OPTIONS) {
+    for (let i = 0; i < 200; i++) {
+      const m = drawMultiplier(rng, option.multMin, option.multMax)
+      assert.ok(m >= option.multMin && m <= option.multMax)
+    }
+  }
+})
+
+test('no wins when no line or jackpot aligns', () => {
   const grid: Grid = [
     ['koi', 'coin', 'fan'],
     ['fan', 'foodog', 'drum'],
@@ -93,7 +136,7 @@ test('no wins when no line or scatter aligns', () => {
   ]
   const result = evaluateGrid(grid, 1)
   assert.equal(result.totalWin, 0)
-  assert.equal(result.freeSpinsAwarded, 0)
+  assert.equal(result.jackpotCount, 0)
   assert.equal(result.lineWins.length, 0)
 })
 
@@ -115,7 +158,7 @@ test('every declared line covers all five reels within bounds', () => {
   }
 })
 
-test('simulated RTP stays in a plausible slot range', () => {
+test('simulated RTP with jackpot pick stays in a plausible slot range', () => {
   const rng = makeRng()
   const rounds = 200000
   let wagered = 0
@@ -124,13 +167,18 @@ test('simulated RTP stays in a plausible slot range', () => {
     wagered += 15
     const spin = playSpin(rng, 1)
     won += spin.totalWin
-    let freeSpins = spin.freeSpinsAwarded
-    let guard = 0
-    while (freeSpins > 0 && guard < 100) {
-      const fs = playSpin(rng, 1, 2)
-      won += fs.totalWin
-      freeSpins = freeSpins - 1 + fs.freeSpinsAwarded
-      guard++
+    if (spin.jackpotCount >= 3) {
+      const option = JACKPOT_OPTIONS[Math.floor(rng() * JACKPOT_OPTIONS.length)]
+      const avgMult = (option.multMin + option.multMax) / 2
+      let spins = option.spins
+      let guard = 0
+      while (spins > 0 && guard < 200) {
+        const fs = playSpin(rng, 1)
+        won += fs.totalWin * avgMult
+        if (fs.jackpotCount >= 3) spins += option.spins
+        spins--
+        guard++
+      }
     }
   }
   const rtp = won / wagered

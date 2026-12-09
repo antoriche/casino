@@ -3,9 +3,7 @@ import {
   ROWS,
   SYMBOLS,
   PAYTABLE,
-  SCATTER_PAYTABLE,
-  FREE_SPINS_AWARD,
-  FREE_SPIN_MULTIPLIER,
+  JACKPOT_PAYTABLE,
   LINES,
   REEL_STRIPS,
   GAMBLE_SUITS,
@@ -37,10 +35,9 @@ export interface LineWin {
 export interface SpinResult {
   grid: Grid
   lineWins: LineWin[]
-  scatterCount: number
-  scatterWin: number
-  scatterPositions: CellPosition[]
-  freeSpinsAwarded: number
+  jackpotCount: number
+  jackpotWin: number
+  jackpotPositions: CellPosition[]
   totalWin: number
 }
 
@@ -67,7 +64,7 @@ interface BestLinePay {
   pay: number
 }
 
-function bestLinePay(symbolId: Exclude<SymbolId, 'scatter'>, window: SymbolId[]): BestLinePay | null {
+function bestLinePay(symbolId: Exclude<SymbolId, 'jackpot'>, window: SymbolId[]): BestLinePay | null {
   let count = 0
   for (const cell of window) {
     if (cell === symbolId || (cell === 'wild' && symbolId !== 'wild')) {
@@ -88,7 +85,7 @@ export function evaluateGrid(grid: Grid, lineBet: number, multiplier = 1): Omit<
   LINES.forEach((line, lineIndex) => {
     const window = line.map((row, reel) => grid[reel][row])
     const candidates = new Set(
-      window.filter((s): s is Exclude<SymbolId, 'scatter'> => s !== 'scatter')
+      window.filter((s): s is Exclude<SymbolId, 'jackpot'> => s !== 'jackpot')
     )
     let best: BestLinePay | null = null
     for (const symbolId of candidates) {
@@ -111,24 +108,37 @@ export function evaluateGrid(grid: Grid, lineBet: number, multiplier = 1): Omit<
     }
   })
 
-  const scatterPositions: CellPosition[] = []
+  const jackpotPositions: CellPosition[] = []
   for (let reel = 0; reel < REELS; reel++) {
     for (let row = 0; row < ROWS; row++) {
-      if (grid[reel][row] === 'scatter') scatterPositions.push({ reel, row })
+      if (grid[reel][row] === 'jackpot') jackpotPositions.push({ reel, row })
     }
   }
-  const scatterCount = scatterPositions.length
-  const scatterWin = (SCATTER_PAYTABLE[scatterCount as 3 | 4 | 5] || 0) * lineBet * multiplier
-  const freeSpinsAwarded = FREE_SPINS_AWARD[scatterCount as 3 | 4 | 5] || 0
+  const jackpotCount = jackpotPositions.length
+  const jackpotWin = (JACKPOT_PAYTABLE[jackpotCount as 3 | 4 | 5] || 0) * lineBet * multiplier
 
-  const totalWin = lineWins.reduce((sum, w) => sum + w.win, 0) + scatterWin
+  const totalWin = lineWins.reduce((sum, w) => sum + w.win, 0) + jackpotWin
 
-  return { lineWins, scatterCount, scatterWin, scatterPositions, freeSpinsAwarded, totalWin }
+  return { lineWins, jackpotCount, jackpotWin, jackpotPositions, totalWin }
 }
 
 export function playSpin(rng: Rng, lineBet: number, multiplier = 1): SpinResult {
   const grid = spinGrid(rng)
   return { grid, ...evaluateGrid(grid, lineBet, multiplier) }
+}
+
+export function withMultiplier(result: Omit<SpinResult, 'grid'>, multiplier: number) {
+  if (multiplier === 1) return result
+  return {
+    ...result,
+    lineWins: result.lineWins.map((w) => ({ ...w, win: w.win * multiplier })),
+    jackpotWin: result.jackpotWin * multiplier,
+    totalWin: result.totalWin * multiplier
+  }
+}
+
+export function drawMultiplier(rng: Rng, min: number, max: number): number {
+  return min + Math.floor(rng() * (max - min + 1))
 }
 
 export interface GambleCard {
@@ -145,5 +155,3 @@ export function drawGambleCard(rng: Rng): GambleCard {
 export function symbolInfo(id: SymbolId) {
   return SYMBOLS[id]
 }
-
-export { FREE_SPIN_MULTIPLIER }

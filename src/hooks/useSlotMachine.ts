@@ -8,12 +8,14 @@ import {
   REEL_STOP_MS,
   ANTICIPATION_MS,
   STARTING_BALANCE,
-  FREE_SPIN_MULTIPLIER
+  type JackpotOption
 } from '../game/config'
 import {
   drawGambleCard,
+  drawMultiplier,
   makeRng,
   playSpin,
+  withMultiplier,
   type Grid,
   type SpinResult
 } from '../game/engine'
@@ -29,6 +31,9 @@ export interface FreeSpinsState {
   remaining: number
   total: number
   won: number
+  multMin: number
+  multMax: number
+  name: string
 }
 
 export interface GambleState {
@@ -69,10 +74,11 @@ export function useSlotMachine() {
   const [spinning, setSpinning] = useState(false)
   const [result, setResult] = useState<SpinResult | null>(null)
   const [lastWin, setLastWin] = useState(0)
+  const [lastMultiplier, setLastMultiplier] = useState(1)
   const [winIndex, setWinIndex] = useState(0)
   const [freeSpins, setFreeSpins] = useState<FreeSpinsState | null>(null)
-  const [fsIntro, setFsIntro] = useState<number | null>(null)
-  const [fsOutro, setFsOutro] = useState<number | null>(null)
+  const [jackpotPick, setJackpotPick] = useState(false)
+  const [fsOutro, setFsOutro] = useState<{ won: number; name: string } | null>(null)
   const [autoplay, setAutoplay] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
   const [gamble, setGamble] = useState<GambleState | null>(null)
@@ -91,8 +97,8 @@ export function useSlotMachine() {
   freeSpinsRef.current = freeSpins
   const gambleRef = useRef(gamble)
   gambleRef.current = gamble
-  const fsIntroRef = useRef(fsIntro)
-  fsIntroRef.current = fsIntro
+  const jackpotPickRef = useRef(jackpotPick)
+  jackpotPickRef.current = jackpotPick
   const fsOutroRef = useRef(fsOutro)
   fsOutroRef.current = fsOutro
   const autoplayRef = useRef(autoplay)
@@ -100,55 +106,100 @@ export function useSlotMachine() {
 
   const spinIdRef = useRef(0)
   const pendingRef = useRef<{ result: SpinResult; wasFree: boolean } | null>(null)
+  const pendingPickRef = useRef(false)
   const timerRef = useRef<number | null>(null)
 
-  const busy = spinning || fsIntro !== null || fsOutro !== null || gamble !== null
+  const busy =
+    spinning || jackpotPick || fsOutro !== null || gamble !== null
 
-  const applyResult = useCallback((appliedSpinId: number) => {
-    const pending = pendingRef.current
-    if (!pending || appliedSpinId !== spinIdRef.current) return
-    pendingRef.current = null
-    const { result: spin, wasFree } = pending
-
-    setSpinning(false)
-    setGrid(spin.grid)
-    setResult(spin)
-    setWinIndex(0)
-
-    if (spin.totalWin > 0) {
-      setBalance((b) => {
-        const next = b + spin.totalWin
-        persistBalance(next)
-        return next
-      })
-      setLastWin(spin.totalWin)
-      if (spin.totalWin >= 50 * lineBetRef.current * 15) sfx.bigWin()
-      else sfx.win()
+  const startFreeSpins = useCallback((option: JackpotOption) => {
+    const session: FreeSpinsState = {
+      remaining: option.spins,
+      total: option.spins,
+      won: 0,
+      multMin: option.multMin,
+      multMax: option.multMax,
+      name: option.name
     }
-
-    const fs = freeSpinsRef.current
-    if (wasFree && fs) {
-      const remaining = fs.remaining - 1
-      const won = fs.won + spin.totalWin
-      const extra = spin.freeSpinsAwarded
-      if (remaining > 0 || extra > 0) {
-        const next = { remaining: remaining + extra, total: fs.total + extra, won }
-        freeSpinsRef.current = next
-        setFreeSpins(next)
-      } else {
-        freeSpinsRef.current = null
-        setFreeSpins(null)
-        setFsOutro(won)
-      }
-    } else if (spin.freeSpinsAwarded > 0) {
-      sfx.bigWin()
-      fsIntroRef.current = spin.freeSpinsAwarded
-      setFsIntro(spin.freeSpinsAwarded)
-    }
+    freeSpinsRef.current = session
+    setFreeSpins(session)
+    pendingPickRef.current = false
+    jackpotPickRef.current = false
+    setJackpotPick(false)
+    sfx.coin()
   }, [])
 
+  const showJackpotPick = useCallback(() => {
+    jackpotPickRef.current = true
+    setJackpotPick(true)
+    sfx.bigWin()
+  }, [])
+
+  const applyResult = useCallback(
+    (appliedSpinId: number) => {
+      const pending = pendingRef.current
+      if (!pending || appliedSpinId !== spinIdRef.current) return
+      pendingRef.current = null
+      const { result: spin, wasFree } = pending
+
+      setSpinning(false)
+      setGrid(spin.grid)
+
+      const fs = freeSpinsRef.current
+      let displayResult = spin
+      let credited = spin.totalWin
+
+      if (wasFree && fs) {
+        const multiplier = spin.totalWin > 0 ? drawMultiplier(makeRng(), fs.multMin, fs.multMax) : 1
+        displayResult = { grid: spin.grid, ...withMultiplier(spin, multiplier) }
+        credited = displayResult.totalWin
+        setLastMultiplier(multiplier)
+      } else {
+        setLastMultiplier(1)
+      }
+
+      setResult(displayResult)
+      setWinIndex(0)
+
+      if (credited > 0) {
+        setBalance((b) => {
+          const next = b + credited
+          persistBalance(next)
+          return next
+        })
+        setLastWin(credited)
+        if (credited >= 50 * lineBetRef.current * LINE_COUNT) sfx.bigWin()
+        else sfx.win()
+      }
+
+      if (wasFree && fs) {
+        const retrigger = spin.jackpotCount >= 3
+        if (retrigger) pendingPickRef.current = true
+        const remaining = fs.remaining - 1
+        const won = fs.won + credited
+        if (remaining > 0) {
+          const next = { ...fs, remaining, won }
+          freeSpinsRef.current = next
+          setFreeSpins(next)
+        } else {
+          freeSpinsRef.current = null
+          setFreeSpins(null)
+          setFsOutro({ won, name: fs.name })
+        }
+      } else if (spin.jackpotCount >= 3) {
+        showJackpotPick()
+      }
+    },
+    [showJackpotPick]
+  )
+
   const spin = useCallback(() => {
-    if (spinningRef.current || gambleRef.current || fsIntroRef.current !== null || fsOutroRef.current !== null) {
+    if (
+      spinningRef.current ||
+      gambleRef.current ||
+      jackpotPickRef.current ||
+      fsOutroRef.current !== null
+    ) {
       return
     }
     const fs = freeSpinsRef.current
@@ -172,9 +223,9 @@ export function useSlotMachine() {
     sfx.click()
     const nextSpinId = spinIdRef.current + 1
     spinIdRef.current = nextSpinId
-    const fresh = playSpin(makeRng(), lineBetRef.current, fs ? FREE_SPIN_MULTIPLIER : 1)
+    const fresh = playSpin(makeRng(), lineBetRef.current)
     pendingRef.current = { result: fresh, wasFree: !!fs }
-    const anticipate = fresh.scatterPositions.filter((p) => p.reel < REELS - 1).length >= 2
+    const anticipate = fresh.jackpotPositions.filter((p) => p.reel < REELS - 1).length >= 2
     setAnticipation(anticipate)
     const duration =
       REEL_STOP_MS + (REELS - 1) * REEL_STAGGER_MS + REEL_LAND_MS + (anticipate ? ANTICIPATION_MS : 0)
@@ -183,19 +234,13 @@ export function useSlotMachine() {
     setSpinId(nextSpinId)
   }, [applyResult])
 
-  const startFreeSpins = useCallback(() => {
-    if (fsIntroRef.current === null) return
-    const session = { remaining: fsIntroRef.current, total: fsIntroRef.current, won: 0 }
-    freeSpinsRef.current = session
-    setFreeSpins(session)
-    fsIntroRef.current = null
-    setFsIntro(null)
-  }, [])
-
   const closeFreeSpinsOutro = useCallback(() => {
     fsOutroRef.current = null
     setFsOutro(null)
-  }, [])
+    if (pendingPickRef.current) {
+      showJackpotPick()
+    }
+  }, [showJackpotPick])
 
   const changeBet = useCallback((delta: number) => {
     if (spinningRef.current || freeSpinsRef.current) return
@@ -280,10 +325,10 @@ export function useSlotMachine() {
   }, [result])
 
   useEffect(() => {
-    if (!freeSpins || spinning || fsIntro !== null || fsOutro !== null || gamble) return
+    if (!freeSpins || spinning || jackpotPick || fsOutro !== null || gamble) return
     const id = window.setTimeout(spin, 600)
     return () => window.clearTimeout(id)
-  }, [freeSpins, spinning, fsIntro, fsOutro, gamble, spinId, spin])
+  }, [freeSpins, spinning, jackpotPick, fsOutro, gamble, spinId, spin])
 
   useEffect(() => {
     if (!autoplay || busy || freeSpins) return
@@ -295,7 +340,13 @@ export function useSlotMachine() {
     return () => window.clearTimeout(id)
   }, [autoplay, busy, freeSpins, totalBet, spin, spinId])
 
-  const canGamble = lastWin > 0 && !spinning && !freeSpins && fsIntro === null && fsOutro === null && gamble === null
+  const canGamble =
+    lastWin > 0 &&
+    !spinning &&
+    !freeSpins &&
+    !jackpotPick &&
+    fsOutro === null &&
+    gamble === null
   const canSpin = !busy
   const topUpNeeded = balance < MIN_BET && !busy
 
@@ -309,9 +360,10 @@ export function useSlotMachine() {
     spinning,
     result,
     lastWin,
+    lastMultiplier,
     winIndex,
     freeSpins,
-    fsIntro,
+    jackpotPick,
     fsOutro,
     autoplay,
     message,
@@ -325,7 +377,7 @@ export function useSlotMachine() {
     changeBet,
     toggleAutoplay,
     topUp,
-    startFreeSpins,
+    chooseJackpot: startFreeSpins,
     closeFreeSpinsOutro,
     openGamble,
     pickGamble,

@@ -438,7 +438,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-.value-scatter {
+.value-jackpot {
   border-color: rgba(255, 122, 69, 0.6);
 }
 
@@ -915,4 +915,98 @@ body {
     max-width: min(980px, calc((100vh - 160px) * 1.6));
     max-width: min(980px, calc((100dvh - 160px) * 1.6));
   }
+}
+
+.jackpot-pick {
+  max-width: 460px;
+  text-align: center;
+}
+
+.jackpot-sub {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-bottom: 14px;
+}
+
+.jackpot-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.jackpot-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.35);
+  border: 2px solid var(--gold-dark);
+  border-radius: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: transform 0.08s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.jackpot-option:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  box-shadow: 0 6px 18px rgba(246, 201, 69, 0.25);
+}
+
+.jackpot-glyph {
+  font-size: 2rem;
+}
+
+.jackpot-name {
+  font-weight: 800;
+  min-width: 128px;
+}
+
+.jackpot-bronze .jackpot-name {
+  color: #e8a26b;
+}
+
+.jackpot-silver .jackpot-name {
+  color: #cfd6e0;
+}
+
+.jackpot-gold .jackpot-name {
+  color: var(--gold);
+}
+
+.jackpot-desc {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.jackpot-note {
+  font-size: 0.78rem;
+  opacity: 0.75;
+  line-height: 1.5;
+}
+
+.jackpot-list {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0;
+  font-size: 0.88rem;
+}
+
+.tag-jackpot {
+  background: #ff5a5a;
+  color: #2a0404;
+}
+
+.result-jackpot {
+  color: #ffb0b0;
+}
+
+.result-mult {
+  color: var(--gold);
+  font-weight: 800;
 }

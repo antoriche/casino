@@ -5,6 +5,7 @@ import { Controls } from './components/Controls'
 import { PaytableModal } from './components/PaytableModal'
 import { SymbolValues } from './components/SymbolValues'
 import { RulesModal } from './components/RulesModal'
+import { JackpotPickModal } from './components/JackpotPickModal'
 import { GambleModal } from './components/GambleModal'
 import { SYMBOLS } from './game/config'
 import { sfx } from './sound'
@@ -20,8 +21,8 @@ export default function App() {
     if (!game.result || game.result.lineWins.length === 0) return set
     const win = game.result.lineWins[game.winIndex % game.result.lineWins.length]
     for (const p of win.positions) set.add(`${p.reel}-${p.row}`)
-    if (game.result.scatterWin > 0) {
-      for (const p of game.result.scatterPositions) set.add(`${p.reel}-${p.row}`)
+    if (game.result.jackpotWin > 0) {
+      for (const p of game.result.jackpotPositions) set.add(`${p.reel}-${p.row}`)
     }
     return set
   }, [game.result, game.winIndex])
@@ -58,15 +59,16 @@ export default function App() {
         </div>
         {game.freeSpins && (
           <div className="fs-badge">
-            🧧 FREE SPINS <strong>{game.freeSpins.remaining}</strong> left · won{' '}
-            <strong>{game.freeSpins.won.toLocaleString()}</strong> · ×2
+            🏆 {game.freeSpins.name} · <strong>{game.freeSpins.remaining}</strong> free rolls left ·
+            won <strong>{game.freeSpins.won.toLocaleString()}</strong> · win ×{game.freeSpins.multMin}–
+            {game.freeSpins.multMax}
           </div>
         )}
       </header>
 
       <main className="machine">
         <div className="machine-top">
-          <span className="marquee">✦ 15 LINES ✦ WILD DRAGON ✦ FREE SPINS ✦ GAMBLE ✦</span>
+          <span className="marquee">✦ 15 LINES ✦ WILD DRAGON ✦ JACKPOT PICK ✦ GAMBLE ✦</span>
         </div>
 
         <Reels
@@ -84,11 +86,14 @@ export default function App() {
             <span className="result-text">
               {winLine.count}× {SYMBOLS[winLine.symbol].name} on line {winLine.line + 1} —{' '}
               <strong>+{winLine.win.toLocaleString()}</strong>
+              {game.lastMultiplier > 1 && (
+                <span className="result-mult"> 🏆 ×{game.lastMultiplier}</span>
+              )}
             </span>
           )}
-          {game.result && game.result.scatterWin > 0 && (
-            <span className="result-text result-scatter">
-              🧧 Scatter pays <strong>+{game.result.scatterWin.toLocaleString()}</strong>
+          {game.result && game.result.jackpotWin > 0 && (
+            <span className="result-text result-jackpot">
+              🏆 Jackpot pays <strong>+{game.result.jackpotWin.toLocaleString()}</strong>
             </span>
           )}
           {game.message && <span className="result-text result-message">{game.message}</span>}
@@ -125,34 +130,24 @@ export default function App() {
         <p className="footer-18">18+ · If gambling stops being fun, visit begambleaware.org</p>
       </footer>
 
-      {showPaytable && <PaytableModal lineBet={game.lineBet} onClose={() => setShowPaytable(false)} />}
+      {showPaytable && (
+        <PaytableModal lineBet={game.lineBet} onClose={() => setShowPaytable(false)} />
+      )}
 
-      {showRules && <RulesModal onClose={() => setShowRules(false)} />}
+      {showRules && <RulesModal lineBet={game.lineBet} onClose={() => setShowRules(false)} />}
 
       {game.gamble && (
         <GambleModal gamble={game.gamble} onPick={game.pickGamble} onCollect={game.collectGamble} />
       )}
 
-      {game.fsIntro !== null && (
-        <div className="modal-backdrop">
-          <div className="modal fs-modal" role="dialog" aria-label="Free spins awarded">
-            <div className="fs-fireworks">🎆🧧🎆</div>
-            <h2>{game.fsIntro} FREE SPINS!</h2>
-            <p>All wins during free spins pay <strong>double</strong>.</p>
-            <p>Land 3+ ingots to retrigger.</p>
-            <button className="btn btn-gold btn-wide" onClick={game.startFreeSpins}>
-              Start free spins
-            </button>
-          </div>
-        </div>
-      )}
+      {game.jackpotPick && <JackpotPickModal onChoose={game.chooseJackpot} />}
 
       {game.fsOutro !== null && (
         <div className="modal-backdrop">
-          <div className="modal fs-modal" role="dialog" aria-label="Free spins finished">
-            <h2>Free spins complete</h2>
+          <div className="modal fs-modal" role="dialog" aria-label="Free rolls finished">
+            <h2>{game.fsOutro.name} complete</h2>
             <p className="fs-total">
-              Total won: <strong>{game.fsOutro.toLocaleString()}</strong> credits
+              Total won: <strong>{game.fsOutro.won.toLocaleString()}</strong> credits
             </p>
             <button className="btn btn-gold btn-wide" onClick={game.closeFreeSpinsOutro}>
               Continue

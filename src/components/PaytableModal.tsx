@@ -1,4 +1,10 @@
-import { LINES, PAYTABLE, SCATTER_PAYTABLE, FREE_SPINS_AWARD, SYMBOLS } from '../game/config'
+import {
+  JACKPOT_OPTIONS,
+  JACKPOT_PAYTABLE,
+  LINES,
+  PAYTABLE,
+  SYMBOLS
+} from '../game/config'
 
 interface PaytableModalProps {
   lineBet: number
@@ -15,7 +21,10 @@ export function PaytableModal({ lineBet, onClose }: PaytableModalProps) {
           ✕
         </button>
         <h2>Paytable</h2>
-        <p className="paytable-note">Pays shown for a line bet of {lineBet} · 15 fixed lines · wins pay left to right</p>
+        <p className="paytable-note">
+          Pays shown for a line bet of {lineBet} · 15 fixed lines · wins pay left to right ·
+          the value grows with the number of matching symbols (3, 4 or 5)
+        </p>
 
         <table className="paytable-table">
           <thead>
@@ -44,25 +53,32 @@ export function PaytableModal({ lineBet, onClose }: PaytableModalProps) {
             })}
             <tr>
               <td>
-                <span className="paytable-glyph">{SYMBOLS.scatter.glyph}</span> {SYMBOLS.scatter.name}
-                <span className="tag tag-scatter">SCATTER</span>
+                <span className="paytable-glyph">{SYMBOLS.jackpot.glyph}</span> {SYMBOLS.jackpot.name}
+                <span className="tag tag-jackpot">ANYWHERE</span>
               </td>
-              <td>{SCATTER_PAYTABLE[3] * lineBet}</td>
-              <td>{SCATTER_PAYTABLE[4] * lineBet}</td>
-              <td>{SCATTER_PAYTABLE[5] * lineBet}</td>
+              <td>{JACKPOT_PAYTABLE[3] * lineBet}</td>
+              <td>{JACKPOT_PAYTABLE[4] * lineBet}</td>
+              <td>{JACKPOT_PAYTABLE[5] * lineBet}</td>
             </tr>
           </tbody>
         </table>
 
         <div className="paytable-rules">
           <p>
-            🧧 <strong>Scatter pays anywhere.</strong> 3, 4 or 5 ingots award{' '}
-            {FREE_SPINS_AWARD[3]}/{FREE_SPINS_AWARD[4]}/{FREE_SPINS_AWARD[5]} free spins with all wins doubled.
-            Free spins can retrigger.
+            🐉 <strong>Golden Dragon is WILD</strong> on reels 2, 3 and 4 only, and substitutes for
+            every symbol except the 🏆 Jackpot.
           </p>
           <p>
-            🐉 <strong>Golden Dragon is WILD</strong> and substitutes for every symbol except the ingot.
+            🏆 <strong>Jackpot pays anywhere.</strong> 3 or more award a pick bonus — choose one of
+            the jackpots below. During the free rolls a multiplier is drawn for every win.
           </p>
+          <ul className="jackpot-list">
+            {JACKPOT_OPTIONS.map((option) => (
+              <li key={option.id}>
+                {option.glyph} <strong>{option.name}</strong> — {option.description}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <h3>Paylines</h3>
