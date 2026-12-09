@@ -78,6 +78,11 @@ export const REEL_STRIPS: SymbolId[][] = [
   ['foodog', 'fan', 'fan', 'foodog', 'fan', 'fan', 'drum', 'fan', 'drum', 'koi', 'drum', 'coin', 'lantern', 'coin', 'koi', 'fan', 'lantern', 'foodog', 'scatter', 'fan', 'koi', 'coin', 'coin', 'lantern', 'drum', 'lantern', 'drum', 'drum', 'wild', 'drum', 'lantern', 'lantern']
 ]
 
+export const REEL_STOP_MS = 350
+export const REEL_STAGGER_MS = 160
+export const REEL_LAND_MS = 430
+export const ANTICIPATION_MS = 800
+
 export const STARTING_BALANCE = 10000
 export const GAMBLE_COLORS = ['red', 'black'] as const
 export const GAMBLE_SUITS = ['hearts', 'diamonds', 'clubs', 'spades'] as const

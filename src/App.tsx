@@ -3,12 +3,15 @@ import { useSlotMachine } from './hooks/useSlotMachine'
 import { Reels } from './components/Reels'
 import { Controls } from './components/Controls'
 import { PaytableModal } from './components/PaytableModal'
+import { RulesModal } from './components/RulesModal'
 import { GambleModal } from './components/GambleModal'
+import { SYMBOLS } from './game/config'
 import { sfx } from './sound'
 
 export default function App() {
   const game = useSlotMachine()
   const [showPaytable, setShowPaytable] = useState(false)
+  const [showRules, setShowRules] = useState(false)
   const [muted, setMuted] = useState(() => sfx.isMuted())
 
   const highlight = useMemo(() => {
@@ -65,12 +68,19 @@ export default function App() {
           <span className="marquee">✦ 15 LINES ✦ WILD DRAGON ✦ FREE SPINS ✦ GAMBLE ✦</span>
         </div>
 
-        <Reels grid={game.grid} spinId={game.spinId} highlight={highlight} freeSpins={!!game.freeSpins} />
+        <Reels
+          grid={game.grid}
+          spinId={game.spinId}
+          highlight={highlight}
+          freeSpins={!!game.freeSpins}
+          anticipation={game.anticipation}
+        />
 
-        <div className="result-bar">
+        <div className="result-bar" aria-live="polite">
           {winLine && (
             <span className="result-text">
-              Line {winLine.line + 1}: {winLine.count} of a kind — <strong>+{winLine.win.toLocaleString()}</strong>
+              {winLine.count}× {SYMBOLS[winLine.symbol].name} on line {winLine.line + 1} —{' '}
+              <strong>+{winLine.win.toLocaleString()}</strong>
             </span>
           )}
           {game.result && game.result.scatterWin > 0 && (
@@ -97,6 +107,7 @@ export default function App() {
           onToggleAutoplay={game.toggleAutoplay}
           onToggleMute={toggleMute}
           onOpenPaytable={() => setShowPaytable(true)}
+          onOpenRules={() => setShowRules(true)}
           onGamble={game.openGamble}
           onTopUp={game.topUp}
           topUpNeeded={game.topUpNeeded}
@@ -112,6 +123,8 @@ export default function App() {
       </footer>
 
       {showPaytable && <PaytableModal lineBet={game.lineBet} onClose={() => setShowPaytable(false)} />}
+
+      {showRules && <RulesModal onClose={() => setShowRules(false)} />}
 
       {game.gamble && (
         <GambleModal gamble={game.gamble} onPick={game.pickGamble} onCollect={game.collectGamble} />

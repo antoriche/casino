@@ -2,6 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   LINE_BETS,
   LINES,
+  REELS,
+  REEL_LAND_MS,
+  REEL_STAGGER_MS,
+  REEL_STOP_MS,
+  ANTICIPATION_MS,
   STARTING_BALANCE,
   FREE_SPIN_MULTIPLIER
 } from '../game/config'
@@ -15,7 +20,6 @@ import {
 import { sfx } from '../sound'
 
 const LINE_COUNT = LINES.length
-const SPIN_DURATION = 1150
 const BALANCE_KEY = 'dgd-balance'
 const MIN_BET = LINE_BETS[0] * LINE_COUNT
 
@@ -72,6 +76,7 @@ export function useSlotMachine() {
   const [autoplay, setAutoplay] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
   const [gamble, setGamble] = useState<GambleState | null>(null)
+  const [anticipation, setAnticipation] = useState(false)
 
   const lineBet = LINE_BETS[betIndex]
   const totalBet = lineBet * LINE_COUNT
@@ -169,9 +174,13 @@ export function useSlotMachine() {
     spinIdRef.current = nextSpinId
     const fresh = playSpin(makeRng(), lineBetRef.current, fs ? FREE_SPIN_MULTIPLIER : 1)
     pendingRef.current = { result: fresh, wasFree: !!fs }
+    const anticipate = fresh.scatterPositions.filter((p) => p.reel < REELS - 1).length >= 2
+    setAnticipation(anticipate)
+    const duration =
+      REEL_STOP_MS + (REELS - 1) * REEL_STAGGER_MS + REEL_LAND_MS + (anticipate ? ANTICIPATION_MS : 0)
+    timerRef.current = window.setTimeout(() => applyResult(nextSpinId), duration)
     setGrid(fresh.grid)
     setSpinId(nextSpinId)
-    timerRef.current = window.setTimeout(() => applyResult(nextSpinId), SPIN_DURATION)
   }, [applyResult])
 
   const startFreeSpins = useCallback(() => {
@@ -307,6 +316,7 @@ export function useSlotMachine() {
     autoplay,
     message,
     gamble,
+    anticipation,
     phase: (spinning ? 'spinning' : gamble ? 'gambling' : 'idle') as Phase,
     canSpin,
     canGamble,

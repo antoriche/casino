@@ -14,6 +14,7 @@ interface ControlsProps {
   onToggleAutoplay: () => void
   onToggleMute: () => void
   onOpenPaytable: () => void
+  onOpenRules: () => void
   onGamble: () => void
   onTopUp: () => void
   topUpNeeded: boolean
@@ -35,6 +36,7 @@ export function Controls({
   onToggleAutoplay,
   onToggleMute,
   onOpenPaytable,
+  onOpenRules,
   onGamble,
   onTopUp,
   topUpNeeded
@@ -86,10 +88,13 @@ export function Controls({
         </div>
         <div className="control-buttons">
           <button className={`btn btn-small ${autoplay ? 'btn-active' : ''}`} onClick={onToggleAutoplay}>
-            AUTO
+            {autoplay ? '⏹ STOP' : 'AUTO'}
           </button>
           <button className="btn btn-small" onClick={onOpenPaytable}>
             ℹ️ Pays
+          </button>
+          <button className="btn btn-small" onClick={onOpenRules}>
+            📖 Rules
           </button>
           <button className="btn btn-small" onClick={onToggleMute}>
             {muted ? '🔇' : '🔊'}

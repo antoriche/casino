@@ -15,8 +15,9 @@ artwork here are original and it is **not affiliated with any commercial slot pr
   - all free-spin wins pay **×2**, free spins can **retrigger**
 - **Gamble feature** — stake a win on a card draw: guess the colour to double (×2) or the
   suit to quadruple (×4); wrong guess loses the stake
-- Autoplay, adjustable line bet, paytable with all 15 payline diagrams, sound effects, and
-  demo-credit top-up when you run dry
+- **Anticipation** — when two scatters have landed, the last reel spins longer for suspense
+- Autoplay, adjustable line bet, paytable with all 15 payline diagrams, **game rules popup**,
+  rolling-reel spin animation, sound effects, and demo-credit top-up when you run dry
 
 ### Math (simulated, 300k spins)
 
