@@ -3,6 +3,7 @@ import { useSlotMachine } from './hooks/useSlotMachine'
 import { Reels } from './components/Reels'
 import { Controls } from './components/Controls'
 import { PaytableModal } from './components/PaytableModal'
+import { SymbolValues } from './components/SymbolValues'
 import { RulesModal } from './components/RulesModal'
 import { GambleModal } from './components/GambleModal'
 import { SYMBOLS } from './game/config'
@@ -75,6 +76,8 @@ export default function App() {
           freeSpins={!!game.freeSpins}
           anticipation={game.anticipation}
         />
+
+        <SymbolValues lineBet={game.lineBet} onOpenPaytable={() => setShowPaytable(true)} />
 
         <div className="result-bar" aria-live="polite">
           {winLine && (

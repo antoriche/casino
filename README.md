@@ -17,7 +17,10 @@ artwork here are original and it is **not affiliated with any commercial slot pr
   suit to quadruple (×4); wrong guess loses the stake
 - **Anticipation** — when two scatters have landed, the last reel spins longer for suspense
 - Autoplay, adjustable line bet, paytable with all 15 payline diagrams, **game rules popup**,
-  rolling-reel spin animation, sound effects, and demo-credit top-up when you run dry
+  **live symbol-value chips** (tap any chip for the full paytable), rolling-reel spin animation,
+  sound effects, and demo-credit top-up when you run dry
+- Mobile-first responsive layout: fills the viewport with no scrolling on phone-sized screens
+  (safe-area aware, landscape and short-screen compaction)
 
 ### Math (simulated, 300k spins)
 
