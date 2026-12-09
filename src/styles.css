@@ -93,8 +93,8 @@ body {
 
 .machine {
   width: 100%;
-  max-width: min(980px, calc((100vh - 440px) * 1.6));
-  max-width: min(980px, calc((100dvh - 440px) * 1.6));
+  max-width: min(980px, calc((100vh - 460px) * 1.6));
+  max-width: min(980px, calc((100dvh - 460px) * 1.6));
   flex: 1 1 auto;
   min-height: 0;
   justify-content: center;
@@ -376,10 +376,16 @@ body {
 }
 
 .stat-bet {
-  flex-direction: row;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 4px;
+}
+
+.stat-bet .stepper {
+  justify-content: center;
+}
+
+.stat-bet .btn-small {
+  padding: 4px 8px;
 }
 
 .control-buttons {
@@ -770,7 +776,7 @@ body {
 
 @media (max-width: 640px) {
   .machine {
-    max-width: min(100%, calc((100dvh - 410px) * 1.6));
+    max-width: min(100%, calc((100dvh - 430px) * 1.6));
   }
   .reels {
     gap: 5px;
@@ -824,7 +830,7 @@ body {
     gap: 8px;
     border-width: 2px;
     border-radius: 14px;
-    max-width: min(100%, calc((100dvh - 390px) * 1.6));
+    max-width: min(100%, calc((100dvh - 410px) * 1.6));
   }
   .tile {
     font-size: 1.7rem;
@@ -855,7 +861,7 @@ body {
     display: none;
   }
   .machine {
-    max-width: min(980px, calc((100dvh - 330px) * 1.6));
+    max-width: min(980px, calc((100dvh - 350px) * 1.6));
   }
   .app {
     gap: 6px;
@@ -882,8 +888,8 @@ body {
     display: none;
   }
   .machine {
-    max-width: min(980px, calc((100vh - 220px) * 1.6));
-    max-width: min(980px, calc((100dvh - 220px) * 1.6));
+    max-width: min(980px, calc((100vh - 230px) * 1.6));
+    max-width: min(980px, calc((100dvh - 230px) * 1.6));
   }
 }
 
