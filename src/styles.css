@@ -247,7 +247,6 @@ body {
   flex-wrap: wrap;
 }
 
-.controls-left,
 .controls-right {
   display: flex;
   gap: 10px;
@@ -375,16 +374,6 @@ body {
   display: block;
   text-align: center;
   margin-bottom: 4px;
-}
-
-.bet-row {
-  display: flex;
-  gap: 10px;
-  align-items: stretch;
-}
-
-.credits-inline {
-  display: none;
 }
 
 .control-buttons {
@@ -782,13 +771,6 @@ body {
     order: -1;
     justify-content: center;
   }
-  .controls-left {
-    display: none;
-  }
-  .credits-inline {
-    display: flex;
-    padding: 4px 10px;
-  }
   .reels {
     gap: 5px;
     padding: 6px;
@@ -848,9 +830,6 @@ body {
   .controls-right {
     width: 100%;
     justify-content: center;
-  }
-  .credits-inline {
-    flex: 1;
   }
   .stat {
     flex: 1;

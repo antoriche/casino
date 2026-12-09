@@ -11,8 +11,7 @@ artwork here are original and it is **not affiliated with any commercial slot pr
 
 - **5 reels × 3 rows, 243 ways to win** — matching symbols on consecutive reels from reel 1
   pay left to right **regardless of their row**; the more symbols in a row (3, 4 or 5), the
-  higher the value, and repeats on the same reel multiply the win (payout = symbol value ×
-  coin × ways; a spin costs coin × 30)
+  higher the value (a spin costs coin × 30). A reel never shows the same symbol twice.
 - **Golden Dragon WILD** appears only on reels 2, 3 and 4 and substitutes for every symbol
   except the Jackpot
 - **🏆 Jackpot symbol** pays anywhere; 3+ trigger a **jackpot pick bonus** — choose your prize:
@@ -35,7 +34,7 @@ artwork here are original and it is **not affiliated with any commercial slot pr
 | Metric | Value |
 | --- | --- |
 | RTP | ~94% |
-| Hit rate | ~60% of spins |
+| Hit rate | ~80% of spins |
 | Jackpot pick trigger | ~0.7% of spins |
 
 ## Getting started

@@ -35,13 +35,13 @@ export const SYMBOLS: Record<SymbolId, SymbolInfo> = {
 export type PayRow = Record<3 | 4 | 5, number>
 
 export const PAYTABLE: Record<Exclude<SymbolId, 'jackpot'>, PayRow> = {
-  wild: { 3: 28, 4: 142, 5: 568 },
-  koi: { 3: 14, 4: 58, 5: 220 },
-  foodog: { 3: 9, 4: 35, 5: 142 },
-  coin: { 3: 6, 4: 22, 5: 89 },
-  lantern: { 3: 4, 4: 14, 5: 44 },
-  fan: { 3: 3, 4: 9, 5: 28 },
-  drum: { 3: 2, 4: 6, 5: 21 }
+  wild: { 3: 30, 4: 150, 5: 600 },
+  koi: { 3: 15, 4: 62, 5: 232 },
+  foodog: { 3: 10, 4: 37, 5: 150 },
+  coin: { 3: 6, 4: 23, 5: 94 },
+  lantern: { 3: 4, 4: 15, 5: 47 },
+  fan: { 3: 3, 4: 10, 5: 30 },
+  drum: { 3: 2, 4: 6, 5: 22 }
 }
 
 export const JACKPOT_PAYTABLE: PayRow = { 3: 1, 4: 4, 5: 20 }
@@ -93,12 +93,13 @@ export const BETS = [30, 60, 150, 300, 600, 1500] as const
 export const REELS_WITH_WILD = [1, 2, 3]
 
 export const REEL_STRIPS: SymbolId[][] = [
-  ['koi', 'fan', 'drum', 'lantern', 'coin', 'drum', 'foodog', 'lantern', 'fan', 'coin', 'fan', 'fan', 'coin', 'coin', 'drum', 'fan', 'koi', 'drum', 'lantern', 'lantern', 'drum', 'foodog', 'foodog', 'jackpot', 'koi', 'lantern', 'drum', 'fan', 'fan', 'drum', 'lantern', 'fan'],
-  ['coin', 'fan', 'fan', 'foodog', 'coin', 'koi', 'fan', 'coin', 'drum', 'jackpot', 'drum', 'foodog', 'drum', 'fan', 'lantern', 'koi', 'fan', 'drum', 'drum', 'koi', 'lantern', 'fan', 'lantern', 'drum', 'lantern', 'drum', 'wild', 'lantern', 'foodog', 'fan', 'lantern', 'coin'],
-  ['lantern', 'coin', 'lantern', 'lantern', 'drum', 'coin', 'fan', 'lantern', 'koi', 'foodog', 'fan', 'lantern', 'drum', 'koi', 'fan', 'fan', 'lantern', 'fan', 'drum', 'drum', 'wild', 'jackpot', 'coin', 'foodog', 'fan', 'foodog', 'drum', 'drum', 'drum', 'coin', 'koi', 'fan'],
-  ['drum', 'fan', 'drum', 'foodog', 'fan', 'fan', 'lantern', 'drum', 'koi', 'lantern', 'koi', 'drum', 'coin', 'drum', 'foodog', 'coin', 'fan', 'jackpot', 'fan', 'coin', 'lantern', 'fan', 'koi', 'lantern', 'fan', 'drum', 'drum', 'lantern', 'coin', 'wild', 'foodog', 'lantern'],
-  ['foodog', 'fan', 'fan', 'foodog', 'fan', 'fan', 'drum', 'fan', 'drum', 'koi', 'drum', 'coin', 'lantern', 'coin', 'koi', 'fan', 'lantern', 'foodog', 'jackpot', 'fan', 'koi', 'coin', 'coin', 'lantern', 'drum', 'lantern', 'drum', 'drum', 'fan', 'drum', 'lantern', 'lantern']
+  ['fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'coin', 'fan', 'drum', 'lantern', 'fan', 'koi', 'coin', 'drum', 'lantern', 'fan', 'foodog', 'lantern', 'coin', 'koi', 'drum', 'foodog', 'fan', 'jackpot', 'drum', 'foodog', 'coin', 'fan', 'lantern', 'koi'],
+  ['fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'coin', 'fan', 'drum', 'lantern', 'foodog', 'koi', 'fan', 'drum', 'coin', 'foodog', 'koi', 'drum', 'fan', 'coin', 'lantern', 'wild', 'drum', 'koi', 'fan', 'lantern', 'foodog', 'jackpot', 'coin'],
+  ['drum', 'fan', 'lantern', 'drum', 'fan', 'lantern', 'drum', 'fan', 'lantern', 'coin', 'fan', 'drum', 'koi', 'foodog', 'drum', 'lantern', 'coin', 'fan', 'foodog', 'drum', 'koi', 'coin', 'lantern', 'fan', 'drum', 'coin', 'lantern', 'koi', 'wild', 'fan', 'foodog', 'jackpot'],
+  ['fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'coin', 'fan', 'lantern', 'drum', 'fan', 'foodog', 'lantern', 'koi', 'coin', 'drum', 'koi', 'fan', 'lantern', 'coin', 'drum', 'foodog', 'koi', 'drum', 'jackpot', 'lantern', 'fan', 'foodog', 'wild', 'coin'],
+  ['fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'coin', 'fan', 'lantern', 'coin', 'fan', 'koi', 'foodog', 'drum', 'fan', 'foodog', 'koi', 'drum', 'coin', 'lantern', 'drum', 'coin', 'jackpot', 'fan', 'lantern', 'foodog', 'koi']
 ]
+
 
 export const REEL_STOP_MS = 350
 export const REEL_STAGGER_MS = 160

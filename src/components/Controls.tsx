@@ -2,7 +2,6 @@ interface ControlsProps {
   balance: number
   bet: number
   totalBet: number
-  lastWin: number
   spinning: boolean
   canSpin: boolean
   canGamble: boolean
@@ -24,7 +23,6 @@ export function Controls({
   balance,
   bet,
   totalBet,
-  lastWin,
   spinning,
   canSpin,
   canGamble,
@@ -43,21 +41,6 @@ export function Controls({
 }: ControlsProps) {
   return (
     <div className="controls">
-      <div className="controls-left">
-        <div className="stat">
-          <span className="stat-label">Credits</span>
-          <span className="stat-value">{balance.toLocaleString()}</span>
-        </div>
-        <div className="stat">
-          <span className="stat-label">Total bet</span>
-          <span className="stat-value">{totalBet.toLocaleString()}</span>
-        </div>
-        <div className="stat">
-          <span className="stat-label">Win</span>
-          <span className={`stat-value ${lastWin > 0 ? 'stat-win' : ''}`}>{lastWin.toLocaleString()}</span>
-        </div>
-      </div>
-
       <div className="controls-center">
         {topUpNeeded && (
           <button className="btn btn-gold" onClick={onTopUp}>
@@ -74,12 +57,7 @@ export function Controls({
       </div>
 
       <div className="controls-right">
-        <div className="bet-row">
-          <div className="stat credits-inline">
-            <span className="stat-label">Credits</span>
-            <span className="stat-value">{balance.toLocaleString()}</span>
-          </div>
-          <div className="bet-stepper">
+        <div className="bet-stepper">
             <span className="stat-label">Bet</span>
             <div className="stepper">
               <button className="btn btn-small" onClick={() => onChangeBet(-1)} disabled={spinning || inFreeSpins}>
@@ -90,7 +68,6 @@ export function Controls({
                 +
               </button>
             </div>
-          </div>
         </div>
         <div className="control-buttons">
           <button className={`btn btn-small ${autoplay ? 'btn-active' : ''}`} onClick={onToggleAutoplay}>

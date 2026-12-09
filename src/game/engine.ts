@@ -89,12 +89,13 @@ export function evaluateGrid(
   const counts = grid.map(countReel)
   const wayWins: WayWin[] = []
 
-  const collectPositions = (reelCount: number, symbol: SymbolId, includeWilds: boolean) => {
+  const collectPositions = (reelCount: number, symbol: SymbolId, withNeededWilds: boolean) => {
     const positions: CellPosition[] = []
     for (let reel = 0; reel < reelCount; reel++) {
       for (let row = 0; row < grid[reel].length; row++) {
         const s = grid[reel][row]
-        if (s === symbol || (includeWilds && s === 'wild')) {
+        const neededWild = withNeededWilds && s === 'wild' && counts[reel][symbol] === 0
+        if (s === symbol || neededWild) {
           positions.push({ reel, row })
         }
       }

@@ -33,6 +33,28 @@ test('reel strips are valid and long enough', () => {
   }
 })
 
+test('no reel strip shows the same symbol twice in a window', () => {
+  for (const strip of REEL_STRIPS) {
+    for (let i = 0; i < strip.length; i++) {
+      const window = new Set([
+        strip[i],
+        strip[(i + 1) % strip.length],
+        strip[(i + 2) % strip.length]
+      ])
+      assert.equal(window.size, 3, `strip window at ${i} repeats a symbol`)
+    }
+  }
+})
+
+test('spun reels never repeat a symbol', () => {
+  const rng = makeRng()
+  for (let i = 0; i < 300; i++) {
+    for (const column of spinGrid(rng)) {
+      assert.equal(new Set(column).size, 3)
+    }
+  }
+})
+
 test('wild only appears on reels 2, 3 and 4', () => {
   REEL_STRIPS.forEach((strip, reel) => {
     if (REELS_WITH_WILD.includes(reel)) {
@@ -131,6 +153,34 @@ test('a run of dragons alone pays the wild table', () => {
   assert.equal(wildWin.win, PAYTABLE.wild[3] * 27)
   assert.ok(result.wayWins.every((w) => w.symbol === 'wild'),
     'the pure dragon run must not double-pay other symbols')
+})
+
+test('the dragon is highlighted only when the win needs it', () => {
+  const notNeeded: Grid = [
+    ['koi', 'drum', 'fan'],
+    ['koi', 'wild', 'coin'],
+    ['koi', 'fan', 'lantern'],
+    ['drum', 'foodog', 'coin'],
+    ['drum', 'fan', 'foodog']
+  ]
+  const res1 = evaluateGrid(notNeeded, 1)
+  const natural = res1.wayWins.find((w) => w.symbol === 'koi')
+  assert.ok(natural, 'three koi should win without the dragon')
+  assert.ok(!natural.positions.some((p) => p.reel === 1 && p.row === 1),
+    'a dragon next to a complete win must not be highlighted')
+
+  const needed: Grid = [
+    ['koi', 'drum', 'fan'],
+    ['wild', 'coin', 'drum'],
+    ['koi', 'foodog', 'lantern'],
+    ['drum', 'fan', 'coin'],
+    ['drum', 'fan', 'foodog']
+  ]
+  const res2 = evaluateGrid(needed, 1)
+  const substituted = res2.wayWins.find((w) => w.symbol === 'koi')
+  assert.ok(substituted, 'the dragon should complete the koi win')
+  assert.ok(substituted.positions.some((p) => p.reel === 1 && p.row === 0),
+    'a dragon doing the substituting must be highlighted')
 })
 
 test('jackpot pays anywhere and 3+ trigger the pick bonus', () => {

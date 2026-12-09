@@ -37,8 +37,8 @@ export function RulesModal({ coin, onClose }: RulesModalProps) {
               even a different one per reel.
             </li>
             <li>
-              The more matching symbols, the higher the value — and repeats of the winning
-              symbol on the same reel increase the payout.
+              The more matching symbols, the higher the value. A reel never shows the same
+              symbol twice.
             </li>
           </ul>
         </section>
