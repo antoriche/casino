@@ -36,6 +36,7 @@ body {
 .app {
   height: 100vh;
   height: 100dvh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -92,8 +93,8 @@ body {
 
 .machine {
   width: 100%;
-  max-width: min(980px, calc((100vh - 330px) * 1.6));
-  max-width: min(980px, calc((100dvh - 330px) * 1.6));
+  max-width: min(980px, calc((100vh - 440px) * 1.6));
+  max-width: min(980px, calc((100dvh - 440px) * 1.6));
   flex: 1 1 auto;
   min-height: 0;
   justify-content: center;
@@ -768,6 +769,9 @@ body {
 }
 
 @media (max-width: 640px) {
+  .machine {
+    max-width: min(100%, calc((100dvh - 410px) * 1.6));
+  }
   .reels {
     gap: 5px;
     padding: 6px;
@@ -820,6 +824,7 @@ body {
     gap: 8px;
     border-width: 2px;
     border-radius: 14px;
+    max-width: min(100%, calc((100dvh - 390px) * 1.6));
   }
   .tile {
     font-size: 1.7rem;
@@ -849,6 +854,9 @@ body {
   .footer {
     display: none;
   }
+  .machine {
+    max-width: min(980px, calc((100dvh - 330px) * 1.6));
+  }
   .app {
     gap: 6px;
   }
@@ -862,9 +870,20 @@ body {
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
+  .values-bar {
+    display: none;
+  }
+  .controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .controls-stats {
+    display: none;
+  }
   .machine {
-    max-width: min(980px, calc((100vh - 160px) * 1.6));
-    max-width: min(980px, calc((100dvh - 160px) * 1.6));
+    max-width: min(980px, calc((100vh - 220px) * 1.6));
+    max-width: min(980px, calc((100dvh - 220px) * 1.6));
   }
 }
 
