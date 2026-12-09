@@ -377,6 +377,16 @@ body {
   margin-bottom: 4px;
 }
 
+.bet-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.credits-inline {
+  display: none;
+}
+
 .control-buttons {
   display: flex;
   gap: 6px;
@@ -772,6 +782,13 @@ body {
     order: -1;
     justify-content: center;
   }
+  .controls-left {
+    display: none;
+  }
+  .credits-inline {
+    display: flex;
+    padding: 4px 10px;
+  }
   .reels {
     gap: 5px;
     padding: 6px;
@@ -828,15 +845,12 @@ body {
   .tile {
     font-size: 1.7rem;
   }
-  .controls-left,
   .controls-right {
     width: 100%;
-  }
-  .controls-left {
-    justify-content: space-between;
-  }
-  .controls-right {
     justify-content: center;
+  }
+  .credits-inline {
+    flex: 1;
   }
   .stat {
     flex: 1;

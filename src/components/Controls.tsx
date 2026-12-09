@@ -74,16 +74,22 @@ export function Controls({
       </div>
 
       <div className="controls-right">
-        <div className="bet-stepper">
-          <span className="stat-label">Bet</span>
-          <div className="stepper">
-            <button className="btn btn-small" onClick={() => onChangeBet(-1)} disabled={spinning || inFreeSpins}>
-              −
-            </button>
-            <span className="bet-value">{bet}</span>
-            <button className="btn btn-small" onClick={() => onChangeBet(1)} disabled={spinning || inFreeSpins}>
-              +
-            </button>
+        <div className="bet-row">
+          <div className="stat credits-inline">
+            <span className="stat-label">Credits</span>
+            <span className="stat-value">{balance.toLocaleString()}</span>
+          </div>
+          <div className="bet-stepper">
+            <span className="stat-label">Bet</span>
+            <div className="stepper">
+              <button className="btn btn-small" onClick={() => onChangeBet(-1)} disabled={spinning || inFreeSpins}>
+                −
+              </button>
+              <span className="bet-value">{bet}</span>
+              <button className="btn btn-small" onClick={() => onChangeBet(1)} disabled={spinning || inFreeSpins}>
+                +
+              </button>
+            </div>
           </div>
         </div>
         <div className="control-buttons">
