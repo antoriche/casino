@@ -15,6 +15,8 @@ interface ControlsProps {
   onToggleMute: () => void
   onOpenPaytable: () => void
   onOpenRules: () => void
+  onToggleLines: () => void
+  showLines: boolean
   onGamble: () => void
   onTopUp: () => void
   topUpNeeded: boolean
@@ -37,6 +39,8 @@ export function Controls({
   onToggleMute,
   onOpenPaytable,
   onOpenRules,
+  onToggleLines,
+  showLines,
   onGamble,
   onTopUp,
   topUpNeeded
@@ -95,6 +99,13 @@ export function Controls({
           </button>
           <button className="btn btn-small" onClick={onOpenRules}>
             📖 Rules
+          </button>
+          <button
+            className={`btn btn-small ${showLines ? 'btn-active' : ''}`}
+            onClick={onToggleLines}
+            title="Show all 15 paylines on the reels"
+          >
+            🕸 Lines
           </button>
           <button className="btn btn-small" onClick={onToggleMute}>
             {muted ? '🔇' : '🔊'}

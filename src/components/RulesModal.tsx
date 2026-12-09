@@ -38,6 +38,10 @@ export function RulesModal({ lineBet, onClose }: RulesModalProps) {
             <li>
               Only the highest win per line is paid; wins on different lines are added together.
             </li>
+            <li>
+              Use the <strong>🕸 Lines</strong> toggle to draw all 15 paylines on the reels and see
+              exactly where symbols must land.
+            </li>
           </ul>
         </section>
 

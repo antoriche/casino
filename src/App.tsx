@@ -1,19 +1,21 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSlotMachine } from './hooks/useSlotMachine'
 import { Reels } from './components/Reels'
+import { PaylineOverlay } from './components/PaylineOverlay'
 import { Controls } from './components/Controls'
 import { PaytableModal } from './components/PaytableModal'
 import { SymbolValues } from './components/SymbolValues'
 import { RulesModal } from './components/RulesModal'
 import { JackpotPickModal } from './components/JackpotPickModal'
 import { GambleModal } from './components/GambleModal'
-import { SYMBOLS } from './game/config'
+import { LINES, SYMBOLS } from './game/config'
 import { sfx } from './sound'
 
 export default function App() {
   const game = useSlotMachine()
   const [showPaytable, setShowPaytable] = useState(false)
   const [showRules, setShowRules] = useState(false)
+  const [showLines, setShowLines] = useState(false)
   const [muted, setMuted] = useState(() => sfx.isMuted())
 
   const highlight = useMemo(() => {
@@ -48,6 +50,12 @@ export default function App() {
     ? game.result.lineWins[game.winIndex % game.result.lineWins.length]
     : null
 
+  const overlayLines = winLine
+    ? [winLine.line]
+    : showLines
+      ? LINES.map((_, i) => i)
+      : []
+
   return (
     <div className={`app ${game.freeSpins ? 'app-free' : ''}`}>
       <header className="header">
@@ -77,6 +85,7 @@ export default function App() {
           highlight={highlight}
           freeSpins={!!game.freeSpins}
           anticipation={game.anticipation}
+          overlay={<PaylineOverlay lines={overlayLines} emphasized={!!winLine} />}
         />
 
         <SymbolValues lineBet={game.lineBet} onOpenPaytable={() => setShowPaytable(true)} />
@@ -116,6 +125,8 @@ export default function App() {
           onToggleMute={toggleMute}
           onOpenPaytable={() => setShowPaytable(true)}
           onOpenRules={() => setShowRules(true)}
+          onToggleLines={() => setShowLines((s) => !s)}
+          showLines={showLines}
           onGamble={game.openGamble}
           onTopUp={game.topUp}
           topUpNeeded={game.topUpNeeded}

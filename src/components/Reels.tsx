@@ -19,6 +19,7 @@ interface ReelsProps {
   highlight: Set<string>
   freeSpins: boolean
   anticipation: boolean
+  overlay?: React.ReactNode
 }
 
 function randomColumn(): SymbolId[] {
@@ -50,7 +51,7 @@ function Tile({ symbolId, reel, row, highlight, decorative }: TileProps) {
   )
 }
 
-export function Reels({ grid, spinId, highlight, freeSpins, anticipation }: ReelsProps) {
+export function Reels({ grid, spinId, highlight, freeSpins, anticipation, overlay }: ReelsProps) {
   const [cols, setCols] = useState<SymbolId[][]>(() => grid.map((c) => [...c]))
   const [rollStrips, setRollStrips] = useState<SymbolId[][]>(() =>
     Array.from({ length: REEL_COUNT }, randomColumn)
@@ -110,6 +111,7 @@ export function Reels({ grid, spinId, highlight, freeSpins, anticipation }: Reel
 
   return (
     <div className={`reels ${freeSpins ? 'reels-free' : ''}`} role="grid" aria-label="Slot reels">
+      {overlay}
       {cols.map((column, reel) => (
         <div
           key={reel}
