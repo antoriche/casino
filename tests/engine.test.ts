@@ -295,3 +295,25 @@ test('simulated RTP with jackpot pick stays in a plausible slot range', () => {
   const rtp = won / wagered
   assert.ok(rtp > 0.8 && rtp < 1.05, `RTP ${rtp.toFixed(3)} out of plausible range`)
 })
+
+test('100k-spin simulation keeps a minimum hit rate and jackpot trigger rate', () => {
+  const rng = makeRng()
+  const rounds = 100000
+  let hits = 0
+  let triggers = 0
+  for (let i = 0; i < rounds; i++) {
+    const spin = playSpin(rng, 1)
+    if (spin.totalWin > 0) hits++
+    if (spin.jackpotCount >= 3) triggers++
+  }
+  const hitRate = hits / rounds
+  const triggerRate = triggers / rounds
+  assert.ok(
+    hitRate >= 0.7,
+    `hit rate ${(hitRate * 100).toFixed(1)}% below 70% over ${rounds} spins`
+  )
+  assert.ok(
+    triggerRate >= 0.01,
+    `jackpot trigger rate ${(triggerRate * 100).toFixed(2)}% below 1% (1 in 100) over ${rounds} spins`
+  )
+})
