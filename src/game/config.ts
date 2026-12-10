@@ -63,28 +63,28 @@ export const JACKPOT_OPTIONS: JackpotOption[] = [
     id: 'bronze',
     name: 'Bronze Jackpot',
     glyph: '🥉',
-    spins: 12,
+    spins: 8,
     multMin: 1,
     multMax: 3,
-    description: '12 free rolls · every win ×1 to ×3'
+    description: '8 free rolls · every win ×1 to ×3'
   },
   {
     id: 'silver',
     name: 'Silver Jackpot',
     glyph: '🥈',
-    spins: 8,
+    spins: 6,
     multMin: 2,
     multMax: 4,
-    description: '8 free rolls · every win ×2 to ×4'
+    description: '6 free rolls · every win ×2 to ×4'
   },
   {
     id: 'gold',
     name: 'Gold Jackpot',
     glyph: '🥇',
-    spins: 4,
+    spins: 3,
     multMin: 3,
     multMax: 6,
-    description: '4 free rolls · every win ×3 to ×6'
+    description: '3 free rolls · every win ×3 to ×6'
   }
 ]
 
@@ -93,11 +93,11 @@ export const BETS = [30, 60, 150, 300, 600, 1500] as const
 export const REELS_WITH_WILD = [1, 2, 3]
 
 export const REEL_STRIPS: SymbolId[][] = [
-  ['fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'coin', 'fan', 'drum', 'lantern', 'fan', 'koi', 'coin', 'drum', 'lantern', 'fan', 'foodog', 'lantern', 'coin', 'koi', 'drum', 'foodog', 'fan', 'jackpot', 'drum', 'foodog', 'coin', 'fan', 'lantern', 'koi'],
+  ['fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'coin', 'fan', 'drum', 'lantern', 'fan', 'koi', 'coin', 'drum', 'jackpot', 'fan', 'foodog', 'lantern', 'coin', 'koi', 'drum', 'foodog', 'fan', 'jackpot', 'drum', 'foodog', 'coin', 'fan', 'lantern', 'koi', 'coin'],
   ['fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'coin', 'fan', 'drum', 'lantern', 'foodog', 'koi', 'fan', 'drum', 'coin', 'foodog', 'koi', 'drum', 'fan', 'coin', 'lantern', 'wild', 'drum', 'koi', 'fan', 'lantern', 'foodog', 'jackpot', 'coin'],
   ['drum', 'fan', 'lantern', 'drum', 'fan', 'lantern', 'drum', 'fan', 'lantern', 'coin', 'fan', 'drum', 'koi', 'foodog', 'drum', 'lantern', 'coin', 'fan', 'foodog', 'drum', 'koi', 'coin', 'lantern', 'fan', 'drum', 'coin', 'lantern', 'koi', 'wild', 'fan', 'foodog', 'jackpot'],
   ['fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'coin', 'fan', 'lantern', 'drum', 'fan', 'foodog', 'lantern', 'koi', 'coin', 'drum', 'koi', 'fan', 'lantern', 'coin', 'drum', 'foodog', 'koi', 'drum', 'jackpot', 'lantern', 'fan', 'foodog', 'wild', 'coin'],
-  ['fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'coin', 'fan', 'lantern', 'coin', 'fan', 'koi', 'foodog', 'drum', 'fan', 'foodog', 'koi', 'drum', 'coin', 'lantern', 'drum', 'coin', 'jackpot', 'fan', 'lantern', 'foodog', 'koi']
+  ['fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'coin', 'fan', 'lantern', 'coin', 'fan', 'jackpot', 'koi', 'foodog', 'drum', 'fan', 'foodog', 'koi', 'drum', 'coin', 'lantern', 'drum', 'coin', 'jackpot', 'fan', 'lantern', 'foodog', 'koi', 'lantern']
 ]
 
 
