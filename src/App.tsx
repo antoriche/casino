@@ -68,6 +68,11 @@ export default function App() {
       <main className="machine">
         <div className="machine-top">
           <div className="marquee-bulbs" aria-hidden="true" />
+          <div className="logo-beam" aria-hidden="true">
+            <span>🐉</span>
+            <span>🐉</span>
+            <span>🐉</span>
+          </div>
           <span className="marquee">✦ WILD DRAGON ✦ JACKPOT PICK ✦ GAMBLE ✦</span>
         </div>
 

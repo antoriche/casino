@@ -24,12 +24,12 @@ export interface SymbolInfo {
 export const SYMBOLS: Record<SymbolId, SymbolInfo> = {
   wild: { id: 'wild', name: 'Golden Dragon', kind: 'wild', glyph: '🐉', color: '#ffd54a' },
   jackpot: { id: 'jackpot', name: 'Jackpot', kind: 'jackpot', glyph: '🏆', color: '#ff5a5a' },
-  koi: { id: 'koi', name: 'Koi Carp', kind: 'high', glyph: '🐟', color: '#ff9d5c' },
-  foodog: { id: 'foodog', name: 'Foo Dog', kind: 'high', glyph: '🦁', color: '#ffc46b' },
+  koi: { id: 'koi', name: 'Golden Koi', kind: 'high', glyph: '🐟', color: '#7ab8ff' },
+  foodog: { id: 'foodog', name: 'Golden Turtle', kind: 'high', glyph: '🐢', color: '#b98cf0' },
   coin: { id: 'coin', name: 'Lucky Coin', kind: 'high', glyph: '🪙', color: '#f6d365' },
-  lantern: { id: 'lantern', name: 'Lantern', kind: 'low', glyph: '🏮', color: '#e2574c' },
-  fan: { id: 'fan', name: 'Silk Fan', kind: 'low', glyph: '🎋', color: '#8fd694' },
-  drum: { id: 'drum', name: 'Fortune Drum', kind: 'low', glyph: '🥁', color: '#b08cd9' }
+  lantern: { id: 'lantern', name: 'Lucky Envelope', kind: 'low', glyph: '🧧', color: '#e2574c' },
+  fan: { id: 'fan', name: 'Green Nine', kind: 'low', glyph: '9', color: '#58c96b' },
+  drum: { id: 'drum', name: 'Gold Queen', kind: 'low', glyph: 'Q', color: '#f0c34e' }
 }
 
 export type PayRow = Record<3 | 4 | 5, number>
@@ -61,8 +61,8 @@ export interface JackpotOption {
 export const JACKPOT_OPTIONS: JackpotOption[] = [
   {
     id: 'bronze',
-    name: 'Bronze Jackpot',
-    glyph: '🥉',
+    name: 'Green Dragon',
+    glyph: '🐉',
     spins: 8,
     multMin: 1,
     multMax: 3,
@@ -70,8 +70,8 @@ export const JACKPOT_OPTIONS: JackpotOption[] = [
   },
   {
     id: 'silver',
-    name: 'Silver Jackpot',
-    glyph: '🥈',
+    name: 'Red Dragon',
+    glyph: '🐉',
     spins: 6,
     multMin: 2,
     multMax: 4,
@@ -79,8 +79,8 @@ export const JACKPOT_OPTIONS: JackpotOption[] = [
   },
   {
     id: 'gold',
-    name: 'Gold Jackpot',
-    glyph: '🥇',
+    name: 'Gold Dragon',
+    glyph: '🐉',
     spins: 3,
     multMin: 3,
     multMax: 6,
