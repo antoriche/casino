@@ -8,6 +8,7 @@ import {
 } from '../game/config'
 import type { Grid } from '../game/engine'
 import { sfx } from '../sound'
+import { SymbolIcon } from './SymbolIcon'
 
 const REEL_COUNT = 5
 const LAND_RESET_MS = 300
@@ -42,9 +43,7 @@ function Tile({ symbolId, reel, row, highlight, decorative }: TileProps) {
       className={`tile ${isWin ? 'tile-win' : ''}`}
       style={{ '--tile-color': info.color } as React.CSSProperties}
     >
-      <span className="tile-glyph" aria-hidden={decorative || undefined}>
-        {info.glyph}
-      </span>
+      <SymbolIcon id={symbolId} className="tile-glyph tile-icon-host" />
       {!decorative && <span className="visually-hidden">{info.name}</span>}
     </div>
   )
