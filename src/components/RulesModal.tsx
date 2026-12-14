@@ -12,7 +12,7 @@ interface RulesModalProps {
 }
 
 export function RulesModal({ coin, onClose }: RulesModalProps) {
-  const order = ['wild', 'koi', 'foodog', 'coin', 'lantern', 'fan', 'drum'] as const
+  const order = ['wild', 'koi', 'foodog', 'lantern', 'fan', 'drum'] as const
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
@@ -54,7 +54,7 @@ export function RulesModal({ coin, onClose }: RulesModalProps) {
         </section>
 
         <section>
-          <h3>Jackpot symbol — gold ingot</h3>
+          <h3>Jackpot symbol — gold coin</h3>
           <ul>
             <li>
               The Jackpot pays <strong>anywhere</strong> on the reels — position doesn't matter.

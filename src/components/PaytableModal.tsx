@@ -12,7 +12,7 @@ interface PaytableModalProps {
 }
 
 export function PaytableModal({ coin, onClose }: PaytableModalProps) {
-  const order = ['wild', 'koi', 'foodog', 'coin', 'lantern', 'fan', 'drum'] as const
+  const order = ['wild', 'koi', 'foodog', 'lantern', 'fan', 'drum'] as const
 
   return (
     <div className="modal-backdrop" onClick={onClose}>

@@ -57,7 +57,7 @@ export function spinGrid(rng: Rng): Grid {
   return grid
 }
 
-const REGULAR_SYMBOLS = ['koi', 'foodog', 'coin', 'lantern', 'fan', 'drum'] as const
+const REGULAR_SYMBOLS = ['koi', 'foodog', 'lantern', 'fan', 'drum'] as const
 
 type ReelCounts = Record<SymbolId, number>
 
@@ -67,7 +67,6 @@ function countReel(column: SymbolId[]): ReelCounts {
     jackpot: 0,
     koi: 0,
     foodog: 0,
-    coin: 0,
     lantern: 0,
     fan: 0,
     drum: 0

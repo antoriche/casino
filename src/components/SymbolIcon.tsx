@@ -30,35 +30,8 @@ function CoinIcon({ className }: { className?: string }) {
   )
 }
 
-function IngotIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="ddx-ingot" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#fff3c4" />
-          <stop offset="45%" stopColor="#f0c34e" />
-          <stop offset="85%" stopColor="#b87d16" />
-          <stop offset="100%" stopColor="#8a5f16" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M9 47 C4 44 5 36 12 32 C16 30 19 31 20 34 C24 28 40 28 44 34 C45 31 48 30 52 32 C59 36 60 44 55 47 C50 51 14 51 9 47 Z"
-        fill="url(#ddx-ingot)"
-        stroke="#6b450a"
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-      />
-      <path d="M18 31 C22 26 42 26 46 31" fill="none" stroke="rgba(255, 255, 255, 0.55)" strokeWidth="2.5" strokeLinecap="round" />
-      <text x="32" y="45" fill="#7a5410" fontSize="13" fontWeight="800" textAnchor="middle">
-        福
-      </text>
-    </svg>
-  )
-}
-
 export function SymbolIcon({ id, className = '' }: SymbolIconProps) {
-  if (id === 'coin') return <CoinIcon className={className} />
-  if (id === 'jackpot') return <IngotIcon className={className} />
+  if (id === 'jackpot') return <CoinIcon className={className} />
   const wildClass = id === 'wild' ? ' glyph-wild' : ''
   return (
     <span className={`${className}${wildClass}`}>{SYMBOLS[id].glyph}</span>

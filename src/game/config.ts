@@ -6,7 +6,6 @@ export type SymbolId =
   | 'jackpot'
   | 'koi'
   | 'foodog'
-  | 'coin'
   | 'lantern'
   | 'fan'
   | 'drum'
@@ -26,7 +25,6 @@ export const SYMBOLS: Record<SymbolId, SymbolInfo> = {
   jackpot: { id: 'jackpot', name: 'Jackpot', kind: 'jackpot', glyph: '🏆', color: '#ff5a5a' },
   koi: { id: 'koi', name: 'Golden Koi', kind: 'high', glyph: '🐟', color: '#7ab8ff' },
   foodog: { id: 'foodog', name: 'Golden Turtle', kind: 'high', glyph: '🐢', color: '#b98cf0' },
-  coin: { id: 'coin', name: 'Lucky Coin', kind: 'high', glyph: '🪙', color: '#f6d365' },
   lantern: { id: 'lantern', name: 'Lucky Envelope', kind: 'low', glyph: '🧧', color: '#e2574c' },
   fan: { id: 'fan', name: 'Green Nine', kind: 'low', glyph: '9', color: '#58c96b' },
   drum: { id: 'drum', name: 'Gold Queen', kind: 'low', glyph: 'Q', color: '#f0c34e' }
@@ -35,16 +33,15 @@ export const SYMBOLS: Record<SymbolId, SymbolInfo> = {
 export type PayRow = Record<3 | 4 | 5, number>
 
 export const PAYTABLE: Record<Exclude<SymbolId, 'jackpot'>, PayRow> = {
-  wild: { 3: 30, 4: 150, 5: 600 },
-  koi: { 3: 15, 4: 62, 5: 232 },
-  foodog: { 3: 10, 4: 37, 5: 150 },
-  coin: { 3: 6, 4: 23, 5: 94 },
-  lantern: { 3: 4, 4: 15, 5: 47 },
-  fan: { 3: 3, 4: 10, 5: 30 },
-  drum: { 3: 2, 4: 6, 5: 22 }
+  wild: { 3: 20, 4: 100, 5: 400 },
+  koi: { 3: 10, 4: 40, 5: 150 },
+  foodog: { 3: 7, 4: 25, 5: 95 },
+  lantern: { 3: 3, 4: 10, 5: 30 },
+  fan: { 3: 2, 4: 6, 5: 20 },
+  drum: { 3: 1, 4: 4, 5: 15 }
 }
 
-export const JACKPOT_PAYTABLE: PayRow = { 3: 1, 4: 4, 5: 20 }
+export const JACKPOT_PAYTABLE: PayRow = { 3: 1, 4: 3, 5: 13 }
 
 export const COINS_PER_SPIN = 30
 
@@ -93,11 +90,11 @@ export const BETS = [30, 60, 150, 300, 600, 1500] as const
 export const REELS_WITH_WILD = [1, 2, 3]
 
 export const REEL_STRIPS: SymbolId[][] = [
-  ['fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'coin', 'fan', 'drum', 'lantern', 'fan', 'koi', 'coin', 'drum', 'jackpot', 'fan', 'foodog', 'lantern', 'coin', 'koi', 'drum', 'foodog', 'fan', 'jackpot', 'drum', 'foodog', 'coin', 'fan', 'lantern', 'koi', 'coin'],
-  ['fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'coin', 'fan', 'drum', 'lantern', 'foodog', 'koi', 'fan', 'drum', 'coin', 'foodog', 'koi', 'drum', 'fan', 'coin', 'lantern', 'wild', 'drum', 'koi', 'fan', 'lantern', 'foodog', 'jackpot', 'coin'],
-  ['drum', 'fan', 'lantern', 'drum', 'fan', 'lantern', 'drum', 'fan', 'lantern', 'coin', 'fan', 'drum', 'koi', 'foodog', 'drum', 'lantern', 'coin', 'fan', 'foodog', 'drum', 'koi', 'coin', 'lantern', 'fan', 'drum', 'coin', 'lantern', 'koi', 'wild', 'fan', 'foodog', 'jackpot'],
-  ['fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'coin', 'fan', 'lantern', 'drum', 'fan', 'foodog', 'lantern', 'koi', 'coin', 'drum', 'koi', 'fan', 'lantern', 'coin', 'drum', 'foodog', 'koi', 'drum', 'jackpot', 'lantern', 'fan', 'foodog', 'wild', 'coin'],
-  ['fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'coin', 'fan', 'lantern', 'coin', 'fan', 'jackpot', 'koi', 'foodog', 'drum', 'fan', 'foodog', 'koi', 'drum', 'coin', 'lantern', 'drum', 'coin', 'jackpot', 'fan', 'lantern', 'foodog', 'koi', 'lantern']
+  ['fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'koi', 'lantern', 'drum', 'jackpot', 'fan', 'foodog', 'lantern', 'fan', 'koi', 'drum', 'foodog', 'fan', 'jackpot', 'drum', 'foodog', 'koi', 'fan', 'lantern', 'koi', 'foodog'],
+  ['fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'foodog', 'fan', 'drum', 'lantern', 'foodog', 'koi', 'fan', 'drum', 'lantern', 'foodog', 'koi', 'drum', 'fan', 'koi', 'lantern', 'wild', 'drum', 'koi', 'fan', 'lantern', 'foodog', 'jackpot', 'lantern'],
+  ['drum', 'fan', 'lantern', 'drum', 'fan', 'lantern', 'drum', 'fan', 'lantern', 'foodog', 'fan', 'drum', 'koi', 'foodog', 'drum', 'lantern', 'koi', 'fan', 'foodog', 'drum', 'koi', 'foodog', 'lantern', 'fan', 'drum', 'foodog', 'lantern', 'koi', 'wild', 'fan', 'foodog', 'jackpot'],
+  ['fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'foodog', 'fan', 'lantern', 'drum', 'fan', 'foodog', 'lantern', 'koi', 'fan', 'drum', 'koi', 'fan', 'lantern', 'koi', 'drum', 'foodog', 'koi', 'drum', 'jackpot', 'lantern', 'fan', 'foodog', 'wild', 'lantern'],
+  ['fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'lantern', 'fan', 'drum', 'foodog', 'fan', 'lantern', 'drum', 'fan', 'jackpot', 'koi', 'foodog', 'drum', 'fan', 'foodog', 'koi', 'drum', 'fan', 'lantern', 'drum', 'foodog', 'jackpot', 'fan', 'lantern', 'foodog', 'koi', 'lantern']
 ]
 
 

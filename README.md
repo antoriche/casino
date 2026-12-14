@@ -33,8 +33,8 @@ artwork here are original and it is **not affiliated with any commercial slot pr
 
 | Metric | Value |
 | --- | --- |
-| RTP | ~96% |
-| Hit rate | ~75% of spins |
+| RTP | ~97% |
+| Hit rate | ~84% of spins |
 | Jackpot pick trigger | ~1.6% of spins (1 in ~63) |
 
 ## Getting started

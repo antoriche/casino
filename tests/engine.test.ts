@@ -77,11 +77,11 @@ test('grid has 5 reels of 3 rows with known symbols', () => {
 
 test('ways win pays on adjacent reels regardless of row', () => {
   const grid: Grid = [
-    ['koi', 'coin', 'fan'],
+    ['koi', 'lantern', 'fan'],
     ['fan', 'foodog', 'drum'],
-    ['fan', 'koi', 'coin'],
+    ['fan', 'koi', 'drum'],
     ['lantern', 'drum', 'koi'],
-    ['drum', 'coin', 'lantern']
+    ['drum', 'koi', 'lantern']
   ]
   const result = evaluateGrid(grid, 2)
   const fanWin = result.wayWins.find((w) => w.symbol === 'fan')
@@ -94,10 +94,10 @@ test('ways win pays on adjacent reels regardless of row', () => {
 test('ways multiply when a symbol repeats on the same reel', () => {
   const grid: Grid = [
     ['koi', 'koi', 'drum'],
-    ['koi', 'coin', 'fan'],
+    ['koi', 'drum', 'fan'],
     ['koi', 'foodog', 'lantern'],
-    ['coin', 'drum', 'fan'],
-    ['drum', 'foodog', 'coin']
+    ['lantern', 'drum', 'fan'],
+    ['drum', 'foodog', 'lantern']
   ]
   const result = evaluateGrid(grid, 1)
   const koiWin = result.wayWins.find((w) => w.symbol === 'koi')
@@ -109,11 +109,11 @@ test('ways multiply when a symbol repeats on the same reel', () => {
 
 test('streak stops at the first reel without the symbol or a wild', () => {
   const grid: Grid = [
-    ['koi', 'coin', 'drum'],
-    ['koi', 'coin', 'drum'],
-    ['koi', 'coin', 'drum'],
+    ['koi', 'foodog', 'drum'],
+    ['koi', 'foodog', 'drum'],
+    ['koi', 'foodog', 'drum'],
     ['fan', 'foodog', 'lantern'],
-    ['koi', 'coin', 'drum']
+    ['koi', 'foodog', 'drum']
   ]
   const result = evaluateGrid(grid, 1)
   const koiWin = result.wayWins.find((w) => w.symbol === 'koi')
@@ -125,10 +125,10 @@ test('streak stops at the first reel without the symbol or a wild', () => {
 test('wild substitutes for way symbols and counts towards ways', () => {
   const grid: Grid = [
     ['koi', 'koi', 'drum'],
-    ['wild', 'coin', 'fan'],
+    ['wild', 'drum', 'fan'],
     ['koi', 'foodog', 'lantern'],
-    ['coin', 'drum', 'lantern'],
-    ['drum', 'foodog', 'coin']
+    ['foodog', 'drum', 'lantern'],
+    ['drum', 'foodog', 'lantern']
   ]
   const result = evaluateGrid(grid, 1)
   const koiWin = result.wayWins.find((w) => w.symbol === 'koi')
@@ -158,9 +158,9 @@ test('a run of dragons alone pays the wild table', () => {
 test('the dragon is highlighted only when the win needs it', () => {
   const notNeeded: Grid = [
     ['koi', 'drum', 'fan'],
-    ['koi', 'wild', 'coin'],
+    ['koi', 'wild', 'lantern'],
     ['koi', 'fan', 'lantern'],
-    ['drum', 'foodog', 'coin'],
+    ['drum', 'foodog', 'lantern'],
     ['drum', 'fan', 'foodog']
   ]
   const res1 = evaluateGrid(notNeeded, 1)
@@ -171,9 +171,9 @@ test('the dragon is highlighted only when the win needs it', () => {
 
   const needed: Grid = [
     ['koi', 'drum', 'fan'],
-    ['wild', 'coin', 'drum'],
+    ['wild', 'lantern', 'drum'],
     ['koi', 'foodog', 'lantern'],
-    ['drum', 'fan', 'coin'],
+    ['drum', 'fan', 'lantern'],
     ['drum', 'fan', 'foodog']
   ]
   const res2 = evaluateGrid(needed, 1)
@@ -186,10 +186,10 @@ test('the dragon is highlighted only when the win needs it', () => {
 test('jackpot pays anywhere and 3+ trigger the pick bonus', () => {
   const grid: Grid = [
     ['jackpot', 'koi', 'drum'],
-    ['fan', 'jackpot', 'coin'],
+    ['fan', 'jackpot', 'koi'],
     ['lantern', 'drum', 'jackpot'],
     ['koi', 'fan', 'drum'],
-    ['coin', 'drum', 'koi']
+    ['lantern', 'drum', 'koi']
   ]
   const result = evaluateGrid(grid, 5)
   assert.equal(result.jackpotCount, 3)
@@ -201,8 +201,8 @@ test('jackpot symbols never form way wins and are not wild-substituted', () => {
     ['jackpot', 'drum', 'koi'],
     ['jackpot', 'drum', 'koi'],
     ['jackpot', 'drum', 'fan'],
-    ['coin', 'drum', 'drum'],
-    ['coin', 'drum', 'lantern']
+    ['koi', 'drum', 'drum'],
+    ['fan', 'drum', 'lantern']
   ]
   const result = evaluateGrid(grid, 1)
   assert.ok(!result.wayWins.some((w) => w.symbol === 'jackpot'), 'jackpot is not a way symbol')
@@ -212,11 +212,11 @@ test('jackpot symbols never form way wins and are not wild-substituted', () => {
 
 test('no wins when no symbol repeats on consecutive reels', () => {
   const grid: Grid = [
-    ['koi', 'coin', 'drum'],
-    ['fan', 'foodog', 'lantern'],
-    ['koi', 'coin', 'drum'],
-    ['fan', 'foodog', 'lantern'],
-    ['koi', 'coin', 'drum']
+    ['koi', 'drum', 'fan'],
+    ['koi', 'foodog', 'lantern'],
+    ['drum', 'foodog', 'fan'],
+    ['koi', 'drum', 'lantern'],
+    ['fan', 'foodog', 'lantern']
   ]
   const result = evaluateGrid(grid, 1)
   assert.equal(result.totalWin, 0)
@@ -227,10 +227,10 @@ test('no wins when no symbol repeats on consecutive reels', () => {
 test('independent symbols win simultaneously and add up', () => {
   const grid: Grid = [
     ['koi', 'drum', 'fan'],
-    ['koi', 'drum', 'coin'],
+    ['koi', 'drum', 'fan'],
     ['koi', 'drum', 'lantern'],
     ['foodog', 'lantern', 'foodog'],
-    ['coin', 'fan', 'drum']
+    ['koi', 'fan', 'drum']
   ]
   const result = evaluateGrid(grid, 1)
   const total = result.wayWins.reduce((sum, w) => sum + w.win, 0)
