@@ -4,6 +4,7 @@ import {
   PAYTABLE,
   SYMBOLS
 } from '../game/config'
+import { SymbolIcon } from './SymbolIcon'
 
 interface PaytableModalProps {
   coin: number
@@ -11,7 +12,7 @@ interface PaytableModalProps {
 }
 
 export function PaytableModal({ coin, onClose }: PaytableModalProps) {
-  const order = ['wild', 'koi', 'foodog', 'coin', 'lantern', 'fan', 'drum'] as const
+  const order = ['wild', 'koi', 'foodog', 'lantern', 'fan', 'drum'] as const
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
@@ -41,7 +42,7 @@ export function PaytableModal({ coin, onClose }: PaytableModalProps) {
               return (
                 <tr key={id}>
                   <td>
-                    <span className="paytable-glyph">{info.glyph}</span> {info.name}
+                    <SymbolIcon id={id} className="paytable-glyph" /> {info.name}
                     {id === 'wild' && <span className="tag">WILD</span>}
                   </td>
                   <td>{row[3] * coin}</td>
@@ -52,7 +53,7 @@ export function PaytableModal({ coin, onClose }: PaytableModalProps) {
             })}
             <tr>
               <td>
-                <span className="paytable-glyph">{SYMBOLS.jackpot.glyph}</span> {SYMBOLS.jackpot.name}
+                <SymbolIcon id="jackpot" className="paytable-glyph" /> {SYMBOLS.jackpot.name}
                 <span className="tag tag-jackpot">ANYWHERE</span>
               </td>
               <td>{JACKPOT_PAYTABLE[3] * coin}</td>
@@ -65,10 +66,10 @@ export function PaytableModal({ coin, onClose }: PaytableModalProps) {
         <div className="paytable-rules">
           <p>
             🐉 <strong>Golden Dragon is WILD</strong> on reels 2, 3 and 4 only, and substitutes for
-            every symbol except the 🏆 Jackpot.
+            every symbol except the Jackpot.
           </p>
           <p>
-            🏆 <strong>Jackpot pays anywhere</strong> — rows don't matter. 3 or more award a pick
+            <strong>The Jackpot pays anywhere</strong> — rows don't matter. 3 or more award a pick
             bonus — choose one of the jackpots below. During the free rolls a multiplier is drawn
             for every win.
           </p>

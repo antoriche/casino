@@ -4,6 +4,7 @@ import {
   PAYTABLE,
   SYMBOLS
 } from '../game/config'
+import { SymbolIcon } from './SymbolIcon'
 
 interface RulesModalProps {
   coin: number
@@ -11,7 +12,7 @@ interface RulesModalProps {
 }
 
 export function RulesModal({ coin, onClose }: RulesModalProps) {
-  const order = ['wild', 'koi', 'foodog', 'coin', 'lantern', 'fan', 'drum'] as const
+  const order = ['wild', 'koi', 'foodog', 'lantern', 'fan', 'drum'] as const
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
@@ -47,13 +48,13 @@ export function RulesModal({ coin, onClose }: RulesModalProps) {
           <h3>🐉 Golden Dragon — WILD (reels 2, 3 and 4)</h3>
           <p>
             The dragon appears only on reels 2, 3 and 4 and substitutes for every symbol
-            <strong> except the 🏆 Jackpot</strong>, helping you complete or extend winning combinations.
+            <strong> except the Jackpot</strong>, helping you complete or extend winning combinations.
             A run of dragons alone pays the highest dragon values.
           </p>
         </section>
 
         <section>
-          <h3>🏆 Jackpot symbol</h3>
+          <h3>Jackpot symbol — gold coin</h3>
           <ul>
             <li>
               The Jackpot pays <strong>anywhere</strong> on the reels — position doesn't matter.
@@ -72,7 +73,8 @@ export function RulesModal({ coin, onClose }: RulesModalProps) {
           </ul>
           <p>
             During your free rolls, <strong>a multiplier is drawn for every win</strong> from the
-            range of your chosen jackpot. Landing 3+ 🏆 during free rolls <strong>retriggers</strong>
+            range of your chosen jackpot. Landing 3+ jackpot symbols during free rolls{' '}
+            <strong>retriggers</strong>
             {' '}- you pick a new jackpot when the current ones end.
           </p>
         </section>
@@ -110,7 +112,7 @@ export function RulesModal({ coin, onClose }: RulesModalProps) {
                 return (
                   <tr key={id}>
                     <td>
-                      <span className="paytable-glyph">{info.glyph}</span> {info.name}
+                      <SymbolIcon id={id} className="paytable-glyph" /> {info.name}
                       {id === 'wild' && <span className="tag">WILD</span>}
                     </td>
                     <td>{row[3] * coin}</td>
@@ -121,7 +123,7 @@ export function RulesModal({ coin, onClose }: RulesModalProps) {
               })}
               <tr>
                 <td>
-                  <span className="paytable-glyph">{SYMBOLS.jackpot.glyph}</span> {SYMBOLS.jackpot.name}
+                  <SymbolIcon id="jackpot" className="paytable-glyph" /> {SYMBOLS.jackpot.name}
                   <span className="tag tag-jackpot">ANYWHERE</span>
                 </td>
                 <td>{JACKPOT_PAYTABLE[3] * coin}</td>

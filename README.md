@@ -14,10 +14,10 @@ artwork here are original and it is **not affiliated with any commercial slot pr
   higher the value (a spin costs coin × 30). A reel never shows the same symbol twice.
 - **Golden Dragon WILD** appears only on reels 2, 3 and 4 and substitutes for every symbol
   except the Jackpot
-- **🏆 Jackpot symbol** pays anywhere; 3+ trigger a **jackpot pick bonus** — choose your prize:
-  - 🥉 **Bronze** — 8 free rolls, every win ×1–×3
-  - 🥈 **Silver** — 6 free rolls, every win ×2–×4
-  - 🥇 **Gold** — 3 free rolls, every win ×3–×6
+- **🏆 Jackpot symbol** pays anywhere; 3+ trigger a **jackpot pick bonus** — choose your dragon:
+  - 🐉 **Green Dragon** — 8 free rolls, every win ×1–×3
+  - 🐉 **Red Dragon** — 6 free rolls, every win ×2–×4
+  - 🐉 **Gold Dragon** — 3 free rolls, every win ×3–×6
 
   During the free rolls a multiplier is drawn for every win; 3+ jackpots retrigger.
 - **Gamble feature** — stake a win on a card draw: guess the colour to double (×2) or the
@@ -33,8 +33,8 @@ artwork here are original and it is **not affiliated with any commercial slot pr
 
 | Metric | Value |
 | --- | --- |
-| RTP | ~96% |
-| Hit rate | ~75% of spins |
+| RTP | ~97% |
+| Hit rate | ~84% of spins |
 | Jackpot pick trigger | ~1.6% of spins (1 in ~63) |
 
 ## Getting started
